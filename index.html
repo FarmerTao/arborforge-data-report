@@ -2,311 +2,802 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ArborForge mut1b_v1 突变与序列生成语料的数据分布、质量复核、工具调用样本、验证路线与 3D 预测对照。">
+<meta name="theme-color" content="#FAF9F5">
 <meta name="source-path" content="scores/mut1b_v1_report_bundle.json">
 <meta name="source-sha256" content="a6b1bf648d56a0144274853322acbc69cb0ee7daa413b32c985c37b372ef25e4">
-<meta name="generated-at" content="2026-12-25T02:37:45+00:00">
-<title>ArborForge · mut1b_v1 突变与序列生成数据报告 (HTML v0.6.1)</title>
+<meta name="generated-at" content="2026-12-25T03:36:37+00:00">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FAF9F5'/%3E%3Cpath d='M12 3.2v17.6M4.4 7.6l15.2 8.8M19.6 7.6L4.4 16.4' stroke='%23C6613F' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.1' fill='%23C6613F'/%3E%3C/svg%3E">
+<title>ArborForge · mut1b_v1 突变与序列生成数据报告 (v0.7.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbfbf9; --surface:#ffffff; --tint:#f4f2ec; --tint2:#edeae2;
-  --ink:#1a1917; --body:#34312c; --muted:#5e5b54; --rule:#e4e1da; --rule-hi:#cfcac0;
-  --teal:#1f6e5f; --teal-soft:#e7f3ef; --teal-line:#9ec8bc;
-  --rust:#b84a2e; --rust-soft:#faeee9; --rust-line:#e0aa98;
-  --amber:#c48a28; --amber-soft:#fbf5e6;
-  --slate:#4d6478; --slate-soft:#edf2f6;
-  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Songti SC','STSong',serif;
-  --sans:'Avenir Next',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;
-  --mono:'SF Mono',Menlo,Consolas,monospace;
-  --rad:12px;
+  --bg:#FAF9F5;
+  --bg-alt:#F0EEE6;
+  --surface:#FFFFFF;
+  --inset:#F5F4EE;
+  --code-bg:#1C1B19;
+  --code-ink:#F2F0E8;
+  --dark-bg:#141413;
+  --dark-ink:#FAF9F5;
+  --dark-muted:#B3B0A6;
+  --ink:#141413;
+  --body:#3D3D3A;
+  --muted:#6B6A64;
+  --border:#E5E2D9;
+  --border-hi:#CBC7BC;
+  --accent:#C6613F;
+  --accent-hover:#AD5233;
+  --accent-soft:#F6E9E3;
+  --accent-line:#E2B5A3;
+  --sage:#2D6A4F;
+  --sage-soft:#E8F1EC;
+  --sage-ink:#1F513B;
+  --stone:#8C897F;
+  --stone-soft:#ECE9E0;
+  --serif:'Newsreader','Noto Serif SC','Source Han Serif SC','Songti SC','STSong',Georgia,serif;
+  --sans:'Hanken Grotesk','PingFang SC','Hiragino Sans GB',-apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:8px;
+  --shadow-card:0 1px 2px rgba(20,20,19,.04),0 10px 28px rgba(20,20,19,.045);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --nav-h:68px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--body);font:15px/1.66 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--body);
+  font:400 16px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
+button,input{font:inherit}
 code,pre{font-family:var(--mono)}
-#progress{position:fixed;inset:0 0 auto;height:2.5px;background:var(--teal);transform:scaleX(0);transform-origin:left;z-index:60}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
 
-.topbar{position:sticky;top:0;z-index:40;background:rgba(251,251,249,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
-.topbar-in{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap}
-.brand i{width:9px;height:9px;border-radius:3px;background:var(--teal);display:inline-block}
-.brand span{font-weight:500;font-size:12.5px;color:var(--muted);padding-left:9px;border-left:1px solid var(--rule)}
-.nav{display:flex;align-items:center;gap:20px;font-size:13.4px;font-weight:500;color:var(--muted)}
-.nav a:hover{color:var(--ink)}
-.status-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font:600 12px/1 var(--sans);white-space:nowrap;border:1px solid var(--teal-line)}
-.status-chip i{width:7px;height:7px;border-radius:999px;background:var(--teal);display:inline-block}
+/* Skip link */
+.skip-link{
+  position:absolute;left:-9999px;top:12px;z-index:100;
+  background:var(--ink);color:var(--dark-ink);
+  padding:10px 16px;border-radius:var(--r-sm);font:500 14px/1 var(--sans);
+}
+.skip-link:focus{left:24px}
 
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-section.band{padding:60px 0;border-bottom:1px solid var(--rule)}
-section.band:last-of-type{border-bottom:0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:24px}
-.sec-head h2{font:600 clamp(25px,2.9vw,33px)/1.18 var(--serif);letter-spacing:-0.02em;color:var(--ink);margin:0}
-.sec-head p{margin:8px 0 0;color:var(--muted);font-size:14.6px;max-width:68ch}
-.sec-num{display:inline-block;font:600 11.5px/1 var(--mono);color:var(--teal);background:var(--teal-soft);padding:5px 9px;border-radius:5px;margin-bottom:10px}
+/* Container & sections */
+.wrap{width:min(100% - 48px,1240px);margin:0 auto}
+section.band{padding:88px 0}
+section.band--paper{background:var(--bg)}
+section.band--parchment{background:var(--bg-alt)}
 
-.hero{padding:42px 0 54px;border-bottom:1px solid var(--rule)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.98fr);gap:36px;align-items:center}
-.hero-meta{font-size:12.6px;color:var(--muted);margin-bottom:14px}
-.hero-meta b{color:var(--ink)}
-.hero h1{font:650 clamp(30px,3.8vw,44px)/1.14 var(--serif);letter-spacing:-0.025em;color:var(--ink);margin:0 0 14px}
-.hero-lead{font-size:15.8px;line-height:1.65;color:var(--body);margin:0 0 22px;max-width:56ch}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:13px 14px}
-.kpi .val{font:700 22px/1.15 var(--sans);letter-spacing:-0.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.kpi .val.teal{color:var(--teal)}
-.kpi .val.rust{color:var(--rust)}
-.kpi .lbl{font-size:11.8px;color:var(--muted);margin-top:4px;line-height:1.35}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;font-size:13.6px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
-.btn-pri{background:var(--teal);color:#fff}
-.btn-pri:hover{background:#18594c;transform:translateY(-1px)}
-.btn-rust{background:var(--rust);color:#fff}
-.btn-rust:hover{background:#9b3c24;transform:translateY(-1px)}
-.btn-sec{background:var(--surface);color:var(--ink);border-color:var(--rule-hi)}
-.btn-sec:hover{border-color:var(--ink);transform:translateY(-1px)}
+/* Fixed opaque header */
+header.nav{
+  position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:40;
+  background:var(--bg);border-bottom:1px solid var(--border);
+}
+.nav__bar{
+  height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--ink);font:500 20px/1 var(--serif);letter-spacing:-0.015em;white-space:nowrap;
+}
+.brand svg{width:20px;height:20px;flex-shrink:0;display:block}
+.brand__ver{
+  font:400 13px/1 var(--mono);color:var(--muted);
+  padding-left:10px;border-left:1px solid var(--border);
+}
+.nav__links{display:flex;align-items:center;gap:26px}
+.nav__link{
+  position:relative;font:500 14.5px/1 var(--sans);color:var(--body);
+  padding:6px 0;white-space:nowrap;transition:color 150ms var(--ease);
+}
+.nav__link::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+  transition:transform 160ms var(--ease);
+}
+.nav__link:hover{color:var(--ink)}
+.nav__link:hover::after,.nav__link:focus-visible::after{transform:scaleX(1)}
+.nav__toggle{
+  display:none;width:44px;height:44px;align-items:center;justify-content:center;
+  border:1px solid var(--border-hi);border-radius:var(--r-sm);
+  background:var(--surface);color:var(--ink);cursor:pointer;
+}
+.mobile-drawer{
+  display:none;position:fixed;inset:var(--nav-h) 0 auto;z-index:39;
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:12px 24px 20px;
+}
+.mobile-drawer.open{display:block}
+.mobile-drawer a{
+  display:block;padding:12px 0;font:500 16px/1.3 var(--sans);color:var(--ink);
+  border-bottom:1px solid var(--border);
+}
+.mobile-drawer a:last-child{border-bottom:0}
 
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);padding:20px}
-.card-tint{background:var(--tint);border:1px solid var(--rule);border-radius:var(--rad);padding:18px}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+/* Subtle tooltip */
+.chart-tip{
+  position:fixed;pointer-events:none;z-index:80;
+  background:var(--dark-bg);color:var(--dark-ink);
+  font:400 13px/1.5 var(--sans);padding:8px 12px;border-radius:var(--r-sm);
+  box-shadow:0 8px 24px rgba(20,20,19,.2);max-width:290px;
+  opacity:0;transition:opacity 120ms var(--ease);
+}
 
-.pill-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pill-btn{border:1px solid var(--rule-hi);background:var(--surface);color:var(--body);font:600 12.2px/1 var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer;transition:all .14s;white-space:nowrap}
-.pill-btn:hover{border-color:var(--ink);color:var(--ink)}
-.pill-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.pill-btn.teal.active{background:var(--teal);border-color:var(--teal);color:#fff}
-.pill-btn.rust.active{background:var(--rust);border-color:var(--rust);color:#fff}
+/* Load-once gentle hero entrance */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes heroRise{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero[data-enter] .hero-copy > *{
+    animation:heroRise 550ms cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero[data-enter] .hero-copy > *:nth-child(2){animation-delay:60ms}
+  .hero[data-enter] .hero-copy > *:nth-child(3){animation-delay:110ms}
+  .hero[data-enter] .hero-copy > *:nth-child(4){animation-delay:160ms}
+  .hero[data-enter] .hero-copy > *:nth-child(5){animation-delay:210ms}
+  .hero[data-enter] .hero-copy > *:nth-child(6){animation-delay:250ms}
+  .hero[data-enter] .hero-specimen{
+    animation:heroRise 620ms cubic-bezier(.22,1,.36,1) 90ms both;
+  }
+}
 
-.stack-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--rule);margin:10px 0 12px}
-.stack-seg{display:flex;align-items:center;justify-content:center;color:#fff;font:700 12px/1 var(--sans);white-space:nowrap;overflow:hidden;transition:width .4s ease}
-.legend-row{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:14px}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* Hero */
+.hero{
+  background:var(--bg);
+  min-height:100svh;
+  padding-top:calc(var(--nav-h) + 44px);
+  padding-bottom:52px;
+  display:flex;align-items:center;
+}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:48px;align-items:center;
+}
+.hero-meta{
+  font:400 13.5px/1.4 var(--mono);color:var(--muted);
+  margin:0 0 18px;
+}
+.hero-meta b{color:var(--ink);font-weight:500}
+.hero h1{
+  font:400 clamp(34px,4.1vw,54px)/1.12 var(--serif);
+  letter-spacing:-0.028em;color:var(--ink);margin:0 0 20px;
+  text-wrap:balance;
+}
+.hero-lead{
+  font:400 16.5px/1.68 var(--sans);color:var(--body);
+  margin:0 0 28px;max-width:56ch;
+}
+.hero-kpis{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  padding:20px 0;margin:0 0 28px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.hero-kpi .val{
+  font:400 28px/1.15 var(--serif);letter-spacing:-0.02em;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.hero-kpi .val.is-accent{color:var(--accent)}
+.hero-kpi .lbl{
+  font:400 13px/1.45 var(--sans);color:var(--muted);margin-top:6px;
+}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 20px;border-radius:var(--r-sm);
+  font:500 14.5px/1 var(--sans);border:1px solid transparent;cursor:pointer;
+  white-space:nowrap;
+  transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease),transform 140ms var(--ease);
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn-pri{background:var(--accent);color:#FFFFFF}
+.btn-pri:hover:not(:disabled){background:var(--accent-hover)}
+.btn-sec{background:var(--surface);color:var(--ink);border-color:var(--border-hi)}
+.btn-sec:hover:not(:disabled){border-color:var(--ink);background:var(--inset)}
+.m-arrow{width:13px;height:13px;transition:transform 150ms var(--ease)}
+.btn:hover .m-arrow{transform:translateX(3px)}
+.source-info{
+  margin-top:20px;font:400 13px/1.6 var(--sans);color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.source-info summary{cursor:pointer;color:var(--muted);display:inline-block}
+.source-info summary:hover{color:var(--ink)}
+.source-info__body{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--body)}
 
-.bar-row{display:grid;grid-template-columns:190px minmax(0,1fr) 128px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--rule)}
-.bar-row:last-child{border-bottom:0}
-.bar-lbl{font-size:12.8px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:7px}
-.code-badge{font:700 11px/1 var(--mono);padding:3px 6px;border-radius:4px;color:#fff;flex-shrink:0}
-.code-badge.core{background:var(--teal)}
-.code-badge.aux{background:var(--slate)}
-.bar-track{position:relative;height:20px;background:var(--tint);border-radius:6px;overflow:hidden}
-.bar-fill{height:100%;border-radius:6px;transition:width .4s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:0;color:#fff;font:700 10.5px/1 var(--mono)}
-.bar-num{font:600 12.2px/1.2 var(--mono);text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
-.bar-num small{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+/* Section headers */
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;margin-bottom:32px;
+}
+.sec-idx{
+  display:block;font:400 13px/1 var(--mono);color:var(--muted);
+  margin:0 0 10px;font-variant-numeric:tabular-nums;
+}
+.sec-head h2{
+  font:400 clamp(25px,3.1vw,40px)/1.2 var(--serif);
+  letter-spacing:-0.022em;color:var(--ink);margin:0;
+  text-wrap:balance;
+}
+.sec-head p{
+  margin:12px 0 0;color:var(--muted);font:400 16px/1.62 var(--sans);
+  max-width:64ch;
+}
+.sub-h3{
+  font:400 24px/1.26 var(--serif);letter-spacing:-0.015em;
+  color:var(--ink);margin:40px 0 16px;
+}
 
-.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:#fff}
-.tbl table{width:100%;border-collapse:collapse;font-size:12.6px;font-variant-numeric:tabular-nums}
-.tbl th,.tbl td{padding:9px 11px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-.tbl th{background:var(--tint);font-weight:650;color:var(--ink);white-space:nowrap}
-.tbl tr:last-child td{border-bottom:0}
-.tbl tr.core-row td:first-child{border-left:3px solid var(--teal)}
-.tbl tr.aux-row td:first-child{border-left:3px solid var(--slate)}
-.tbl tr.pending-row td{background:#fcfaf4;color:var(--muted)}
-.tag{display:inline-flex;align-items:center;font:600 11.2px/1 var(--sans);padding:4px 8px;border-radius:5px;white-space:nowrap}
-.tag-teal{background:var(--teal-soft);color:var(--teal)}
-.tag-slate{background:var(--slate-soft);color:var(--slate)}
-.tag-rust{background:var(--rust-soft);color:var(--rust)}
-.tag-amber{background:var(--amber-soft);color:#8a6016}
+/* Cards & Grids */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:28px;
+}
+.card--elevated{box-shadow:var(--shadow-card)}
+.card--soft{
+  background:var(--inset);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:24px;
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 
-.note-card{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:13px 15px}
-.note-card b{display:block;font-size:13.2px;color:var(--ink);margin-bottom:4px}
-.note-card p{margin:0;font-size:12.6px;color:var(--muted);line-height:1.5}
+/* Segmented controls & quiet filter buttons */
+.seg{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;
+  padding:3px;border-radius:10px;background:var(--inset);
+  border:1px solid var(--border);
+}
+.seg--light{background:var(--bg-alt)}
+.pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:0 13px;border-radius:var(--r-sm);
+  border:1px solid transparent;background:transparent;color:var(--body);
+  font:500 13.5px/1.2 var(--sans);cursor:pointer;white-space:nowrap;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease),border-color 140ms var(--ease),transform 120ms var(--ease);
+}
+.pill-btn:hover:not(:disabled){color:var(--ink);background:rgba(20,20,19,.045)}
+.pill-btn:active:not(:disabled){transform:scale(.985)}
+.pill-btn.active{
+  background:var(--ink);color:var(--dark-ink);
+}
+.pill-btn.accent.active{background:var(--accent);color:#FFFFFF}
+.pill-btn--quiet{
+  border-color:var(--border-hi);background:var(--surface);color:var(--body);
+  min-height:36px;padding:0 12px;
+}
+.pill-btn--quiet:hover:not(:disabled){border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.pill-btn--quiet.active{background:var(--ink);border-color:var(--ink);color:var(--dark-ink)}
+.pill-btn--quiet.accent.active{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-/* Random Sample Explorer */
-.explorer-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:14px 16px;background:var(--tint);border:1px solid var(--rule);border-radius:11px}
-.sample-shell{background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);padding:20px;box-shadow:0 2px 10px rgba(26,25,23,0.03)}
-.sample-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
-.sample-id{font:600 12px/1 var(--mono);color:var(--ink);background:var(--tint);padding:5px 9px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.sample-body{background:#faf9f6;border:1px solid var(--rule);border-radius:10px;padding:16px 18px;font:12.7px/1.68 var(--mono);color:#2a2824;white-space:pre-wrap;word-break:break-word;max-height:460px;overflow:auto;transition:max-height .25s ease}
-.sample-body.expanded{max-height:none}
-.hl-sec{display:inline-block;background:var(--teal-soft);color:#144d42;font-weight:700;padding:0 5px;border-radius:4px;margin-top:4px}
-.hl-tag{color:var(--teal);font-weight:700}
-.hl-mut{background:var(--rust);color:#fff;font-weight:700;padding:1px 6px;border-radius:4px}
-.hl-tok{background:#efe7d3;color:#6c480a;font-weight:600;padding:0 3px;border-radius:3px}
-.hl-seqtag{color:var(--slate);font-weight:700}
-.hl-anchor{color:#7c766c;font-size:11.6px}
-
-/* 3Dmol containers */
-.mol-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-.mol-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;border-bottom:1px solid var(--rule);background:#faf9f6}
-.mol-title{font-size:12.8px;font-weight:600;color:var(--ink)}
-.mol-title small{font-weight:600;color:var(--teal);margin-left:6px;font-family:var(--mono);font-size:11.5px}
-.mol-stage{position:relative;width:100%;height:370px;background:#fff;cursor:grab}
+/* Specimen / 3D Molecular Card */
+.mol-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card);
+}
+.mol-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;padding:12px 16px;
+  border-bottom:1px solid var(--border);background:var(--surface);
+}
+.mol-title{
+  font:500 13.5px/1.3 var(--mono);color:var(--ink);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.mol-title small{
+  font:500 13px/1 var(--mono);color:var(--sage-ink);
+  background:var(--sage-soft);padding:4px 8px;border-radius:6px;
+}
+.mol-stage{position:relative;width:100%;height:380px;background:#FFFFFF;cursor:grab}
+.mol-stage:active{cursor:grabbing}
 .mol-stage.tall{height:430px}
 .mol-stage>canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.mol-overlay-hint{position:absolute;left:12px;bottom:10px;z-index:5;font-size:11px;color:var(--muted);background:rgba(255,255,255,0.92);border:1px solid var(--rule);border-radius:6px;padding:3px 8px;pointer-events:none}
-.mol-legend{position:absolute;right:12px;top:10px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--body);background:rgba(255,255,255,0.92);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;pointer-events:none}
-.mol-legend b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
-.lab-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.9fr);gap:18px;align-items:stretch}
-.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-.stat-pill{background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:9px 11px}
-.stat-pill small{display:block;font-size:11px;color:var(--muted)}
-.stat-pill b{font:700 14px/1.25 var(--sans);color:var(--ink)}
-
-.step-card{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:10px;padding:15px}
-.step-card .sn{font:700 11px/1 var(--mono);color:var(--teal);margin-bottom:6px;display:block}
-.step-card b{display:block;font-size:14px;color:var(--ink);margin-bottom:5px}
-.step-card p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.52}
-
-.svg-wrap svg{display:block;width:100%;height:auto}
-.chart-tip{position:fixed;pointer-events:none;z-index:80;background:#1a1917;color:#fff;font:500 12px/1.45 var(--sans);padding:8px 11px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.18);max-width:290px;opacity:0;transition:opacity .1s}
-
-footer.ft{padding:30px 0 44px;border-top:1px solid var(--rule);font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-[hidden]{display:none!important}
-#lengths{background:#f5f6f4}
-#lengths .bar-row{font-size:13px;line-height:1.45}
-.length-axis{background:#eeefed;position:relative;height:16px;border-radius:6px}
-.length-axis:after{content:"";position:absolute;height:100%;left:69.230769%;border-left:1px dashed var(--rust)}
-.length-axis i,.length-axis b{position:absolute;border-radius:10px}
-.length-axis i{top:3px;height:10px;opacity:.3}
-.length-axis b{top:2px;width:12px;height:12px;transform:translateX(-50%)}
-#lengths a{text-decoration:underline;color:var(--teal)}
-.length-small,.length-notes{font-size:13px;color:var(--muted)}
-.length-notes summary{cursor:pointer;color:var(--teal)}
-#length-caption{font-size:14px;font-weight:bold;margin:0 0 8px}
-#qc{background:#f6f7f4}
-#qc pre{line-height:1.5;overflow:auto;max-height:320px;background:#f4f2ec;padding:14px;border-radius:8px;font-size:12px}
-#qc :is(p,code){white-space:pre-line;overflow-wrap:anywhere;font-size:14px}
-#qc #qc-output{background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:16px}
-#qc details{cursor:pointer;font-size:14px}
-#qc .card-tint{margin-top:18px}
-#qc .card-tint p{margin-top:6px}
-section[id]{scroll-margin-top:60px}
-.source-info{margin:-4px 0 14px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.source-info summary{cursor:pointer}
-.sample-head>div,.sample-head .tag,.sample-id,#s-meta span{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.4}
-button:disabled{opacity:.42;cursor:default}
-#distribution table{min-width:960px}
-#distribution td:nth-child(3){overflow-wrap:anywhere;max-width:230px}
-#chart-miptm{overflow-x:auto}
-#chart-miptm svg{min-width:700px}
-@media (max-width:980px){
-  .nav{display:none}
-  .hero-grid,.grid-2,.grid-3,.grid-4,.lab-grid{grid-template-columns:minmax(0,1fr)}
-  .bar-row{grid-template-columns:150px minmax(0,1fr) 98px}
+.mol-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;padding:10px 16px;
+  border-top:1px solid var(--border);background:var(--inset);
+  font:400 13px/1.4 var(--sans);color:var(--muted);
 }
-@media (max-width:560px){
-  .wrap,.topbar-in{padding:0 15px}
-  section.band{padding:42px 0}
-  .kpis{grid-template-columns:minmax(0,1fr)}
-  .brand span,.status-chip{display:none}
-  .sample-shell{padding:12px}
-  .stack-seg{font-size:0}
-  .pill-btn{white-space:normal;line-height:1.35}
-  .bar-row{grid-template-columns:minmax(0,1fr);gap:4px}
+.mol-swatches{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mol-swatches span{display:inline-flex;align-items:center;gap:6px;color:var(--body)}
+.mol-swatches i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.mol-ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lab-grid{
+  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.88fr);
+  gap:24px;align-items:stretch;
+}
+.lab-panel{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.lab-panel h3{
+  font:400 26px/1.22 var(--serif);letter-spacing:-0.015em;
+  color:var(--ink);margin:10px 0 12px;
+}
+.lab-stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 24px;border-top:1px solid var(--border);
+}
+.lab-stat{padding:12px 0;border-bottom:1px solid var(--border)}
+.lab-stat small{display:block;font:400 13px/1.35 var(--sans);color:var(--muted)}
+.lab-stat b{
+  display:block;margin-top:3px;font:500 16px/1.3 var(--mono);
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.lab-compare{
+  padding-top:14px;border-top:1px solid var(--border);
+  font:400 13.5px/1.6 var(--sans);color:var(--body);
+}
+.lab-compare code{font-size:13px;color:var(--ink)}
+
+/* Distribution bars */
+.dist-meta-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  flex-wrap:wrap;gap:8px;margin-bottom:8px;
+}
+.dist-meta-row b{color:var(--ink);font:500 15.5px/1.3 var(--sans)}
+.dist-meta-row span{font:400 13px/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.stack-bar{
+  display:flex;height:36px;border-radius:var(--r-sm);overflow:hidden;
+  background:var(--inset);margin:0 0 12px;
+}
+.stack-bar--thin{height:24px;margin-bottom:24px}
+.stack-seg{
+  display:flex;align-items:center;justify-content:center;color:#FFFFFF;
+  font:500 13px/1 var(--sans);white-space:nowrap;overflow:hidden;
+  transition:width 360ms var(--ease);
+}
+.legend-row{
+  display:flex;gap:20px;flex-wrap:wrap;font:400 13.5px/1.4 var(--sans);
+  color:var(--muted);margin-bottom:22px;
+}
+.legend-row b{color:var(--ink);font-weight:500}
+.legend-dot{
+  display:inline-block;width:10px;height:10px;border-radius:3px;
+  margin-right:7px;vertical-align:middle;
+}
+.bar-row{
+  display:grid;grid-template-columns:236px minmax(0,1fr) 176px;
+  gap:16px;align-items:center;padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+.bar-row:last-child{border-bottom:0}
+.bar-lbl{
+  font:500 13.5px/1.35 var(--sans);color:var(--ink);
+  display:flex;align-items:center;gap:9px;min-width:0;
+}
+.bar-lbl span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code-badge{
+  font:500 12px/1 var(--mono);padding:4px 7px;border-radius:5px;
+  flex-shrink:0;letter-spacing:.01em;
+}
+.code-badge.core{background:var(--accent-soft);color:var(--accent)}
+.code-badge.aux{background:var(--stone-soft);color:var(--body)}
+.bar-track{position:relative;height:20px;background:var(--inset);border-radius:5px;overflow:hidden}
+.bar-fill{
+  height:100%;border-radius:5px;transition:width 360ms var(--ease);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:8px;
+  color:#FFFFFF;font:500 12px/1 var(--mono);
+}
+.bar-num{
+  font:500 13.5px/1.25 var(--mono);text-align:right;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.bar-num small{display:block;font:400 12.5px/1.3 var(--mono);color:var(--muted);white-space:nowrap}
+
+/* Tables */
+.tbl{
+  overflow-x:auto;border:1px solid var(--border);
+  border-radius:var(--r-lg);background:var(--surface);
+}
+.tbl table{
+  width:100%;border-collapse:collapse;font:400 13.5px/1.55 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.tbl th,.tbl td{
+  padding:12px 14px;border-bottom:1px solid var(--border);
+  text-align:left;vertical-align:top;
+}
+.tbl th{
+  background:var(--inset);font:500 13px/1.35 var(--sans);
+  color:var(--ink);white-space:nowrap;
+}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#FCFBF7}
+.tbl tr.core-row td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.tbl tr.aux-row td:first-child{box-shadow:inset 3px 0 0 var(--stone)}
+.tbl tr.pending-row td{background:#F8F6EE;color:var(--muted)}
+.tbl .num-col{text-align:right;font-family:var(--mono);white-space:nowrap}
+#distribution .tbl table{min-width:940px}
+#distribution td:nth-child(3){overflow-wrap:anywhere;max-width:220px}
+#lengths .tbl table{min-width:820px}
+
+/* Status tags */
+.tag{
+  display:inline-flex;align-items:center;font:500 12.5px/1 var(--sans);
+  padding:5px 9px;border-radius:6px;white-space:nowrap;
+}
+.tag-accent{background:var(--accent-soft);color:var(--accent-hover)}
+.tag-sage{background:var(--sage-soft);color:var(--sage-ink)}
+.tag-stone{background:var(--stone-soft);color:var(--body)}
+.tag-ink{background:var(--ink);color:var(--dark-ink)}
+
+/* Editorial note strip */
+.notes-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;margin:28px 0 20px;
+}
+.note-item{padding-top:16px;border-top:1px solid var(--border-hi)}
+.note-item b{display:block;font:500 14.5px/1.35 var(--sans);color:var(--ink);margin-bottom:6px}
+.note-item p{margin:0;font:400 14px/1.6 var(--sans);color:var(--body)}
+
+/* QA review cards */
+.qa-card h3{
+  font:400 22px/1.28 var(--serif);color:var(--ink);
+  margin:8px 0 10px;letter-spacing:-0.015em;
+}
+.qa-card p{margin:0 0 12px;font:400 15px/1.65 var(--body)}
+.qa-card p:last-child{margin-bottom:0}
+.qa-kicker{font:400 13px/1 var(--mono);color:var(--muted)}
+.qa-card details{margin-top:12px;font-size:14px;color:var(--body)}
+.qa-card summary{cursor:pointer;color:var(--accent);font-weight:500}
+.qa-card details p{margin-top:8px;font-size:14px;color:var(--muted)}
+.qa-small{font:400 13px/1.6 var(--sans)!important;color:var(--muted)!important;margin-top:12px!important}
+.disclosure{font:400 14px/1.6 var(--sans);color:var(--muted)}
+.disclosure summary{cursor:pointer;color:var(--ink);font-weight:500}
+.disclosure p{margin:10px 0 0;max-width:74ch}
+.disclosure a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* Response Length Comparison */
+.length-legend{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:14px;
+}
+#length-caption{font:500 15px/1.3 var(--sans);color:var(--ink)}
+.length-key{display:flex;gap:16px;flex-wrap:wrap;font:400 13px/1 var(--sans);color:var(--muted);align-items:center}
+.length-key span{display:inline-flex;align-items:center;gap:6px}
+.length-key i{width:9px;height:9px;border-radius:999px;display:inline-block}
+.length-key i.dashed{width:12px;height:0;border-radius:0;border-top:2px dashed var(--accent)}
+.length-ticks-row{
+  display:grid;grid-template-columns:200px minmax(0,1fr) 136px;
+  gap:16px;align-items:end;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.length-ticks{
+  position:relative;height:20px;font:400 12px/1 var(--mono);color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.length-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.length-row{
+  display:grid;grid-template-columns:200px minmax(0,1fr) 136px;
+  gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);
+}
+.length-row:last-child{border-bottom:0}
+.length-row__lbl{font:500 13.5px/1.35 var(--sans);color:var(--ink)}
+.length-axis{position:relative;height:18px;border-radius:5px;background:var(--inset)}
+.length-axis::after{
+  content:"";position:absolute;inset:0 auto 0 69.230769%;
+  border-left:1.5px dashed var(--accent);opacity:.8;
+}
+.length-axis i,.length-axis b{position:absolute;border-radius:999px}
+.length-axis i{top:4px;height:10px;opacity:.28}
+.length-axis b{top:3px;width:12px;height:12px;transform:translateX(-50%)}
+.length-note{margin:14px 0 0;font:400 13.5px/1.6 var(--sans);color:var(--muted)}
+.pre-pane{
+  background:var(--inset);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:18px 20px;font:400 13px/1.68 var(--mono);color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:380px;margin:0;
+}
+
+/* Sample Explorer (Claude Artifact style) */
+.workbench-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+  padding:12px 14px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);margin-bottom:14px;
+}
+.wb-divider{width:1px;height:24px;background:var(--border)}
+.sample-shell{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden;
+}
+.sample-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;padding:14px 20px;
+  border-bottom:1px solid var(--border);background:var(--surface);
+}
+.sample-id{
+  font:500 13px/1.3 var(--mono);color:var(--ink);
+  background:var(--inset);padding:5px 9px;border-radius:6px;
+  overflow-wrap:anywhere;max-width:100%;
+}
+.sample-sub{
+  padding:10px 20px;border-bottom:1px solid var(--border);background:#FCFCF9;
+  font:400 13.5px/1.5 var(--sans);color:var(--muted);
+  display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+}
+.sample-sub b{color:var(--ink);font-weight:500}
+.sample-body{
+  background:#F8F7F2;padding:22px 24px;
+  font:400 13.5px/1.72 var(--mono);color:#262522;
+  white-space:pre-wrap;word-break:break-word;
+  max-height:480px;overflow:auto;
+}
+.sample-body.expanded{max-height:none}
+.hl-sec{
+  display:inline-block;background:var(--stone-soft);color:var(--ink);
+  font-weight:500;padding:1px 7px;border-radius:5px;margin-top:4px;
+}
+.hl-tag{color:var(--sage);font-weight:500}
+.hl-mut{
+  background:var(--accent-soft);color:var(--accent-hover);
+  border:1px solid var(--accent-line);font-weight:500;padding:1px 6px;border-radius:5px;
+}
+.hl-tok{
+  background:#ECE7D9;color:#57421D;font-weight:500;padding:0 4px;border-radius:4px;
+}
+.hl-seqtag{color:var(--sage);font-weight:500}
+.hl-anchor{color:var(--muted);font-size:12.5px}
+
+/* A5 Local Tool Use */
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;
+  padding:20px 0;margin:0 0 24px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.kpi-strip .val{
+  font:400 28px/1.15 var(--serif);letter-spacing:-0.02em;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.kpi-strip .lbl{font:400 13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px}
+.qc-step{margin:0 0 18px}
+.qc-step:last-child{margin-bottom:0}
+.qc-step__label{
+  display:block;font:500 13.5px/1.3 var(--sans);color:var(--ink);margin-bottom:8px;
+}
+.qc-prose{margin:0;font:400 15px/1.65 var(--body);white-space:pre-line;overflow-wrap:anywhere}
+.qc-input-pane{
+  background:var(--inset);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:14px 16px;font:400 13px/1.6 var(--mono);color:var(--ink);
+  overflow:auto;max-height:360px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.qc-code-pane{
+  background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-sm);
+  padding:16px 18px;font:400 13px/1.65 var(--mono);
+  overflow:auto;max-height:420px;margin:0 0 10px;white-space:pre;
+}
+.qc-cmd{
+  display:block;background:#2A2925;color:#EAE6DC;border-radius:var(--r-sm);
+  padding:9px 14px;font:400 13px/1.45 var(--mono);overflow-x:auto;
+}
+.qc-stdout{
+  background:var(--sage-soft);color:var(--sage-ink);border:1px solid #C6DCD0;
+  border-radius:var(--r-sm);padding:12px 16px;font:500 15px/1.5 var(--mono);
+  overflow:auto;margin:0;
+}
+.qc-verify-band{
+  margin-top:24px;padding:20px 24px;border-radius:var(--r-md);
+  background:var(--inset);border:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;
+}
+.qc-verify-band p{margin:6px 0 0;font:400 15px/1.62 var(--body);white-space:pre-line;overflow-wrap:anywhere}
+.qc-hash{
+  display:block;margin-top:10px;font:400 12.5px/1.5 var(--mono);
+  color:var(--muted);overflow-wrap:anywhere;
+}
+
+/* Validation plan */
+.prop-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:28px;
+}
+.prop-num{font:400 22px/1 var(--serif);color:var(--accent);margin-bottom:12px;display:block}
+.prop-card h3{
+  font:400 21px/1.3 var(--serif);color:var(--ink);
+  margin:0 0 10px;letter-spacing:-0.015em;
+}
+.prop-card p{margin:0;font:400 15px/1.68 var(--body)}
+.step-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:20px;
+}
+.step-card .sn{
+  display:block;font:500 12.5px/1 var(--mono);color:var(--accent);
+  margin-bottom:10px;
+}
+.step-card h3{
+  font:500 16px/1.35 var(--sans);color:var(--ink);margin:0 0 8px;
+}
+.step-card p{margin:0;font:400 14px/1.62 var(--body)}
+.step-card strong{font-weight:600;color:var(--ink)}
+.svg-wrap{overflow-x:auto}
+.svg-wrap svg{display:block;width:100%;height:auto;min-width:660px}
+
+/* Dark Obsidian Footer */
+footer.closing{
+  background:var(--dark-bg);color:var(--dark-ink);
+  padding:52px 0 48px;
+}
+.ft-in{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:32px;flex-wrap:wrap;
+}
+.ft-brand{
+  display:flex;align-items:center;gap:10px;
+  font:500 20px/1 var(--serif);color:var(--dark-ink);margin-bottom:12px;
+}
+.ft-brand svg{width:20px;height:20px}
+.ft-meta{font:400 13.5px/1.65 var(--sans);color:var(--dark-muted);margin:0}
+.ft-meta code{font-size:13px;color:var(--dark-ink)}
+.ft-links{
+  display:flex;gap:24px;flex-wrap:wrap;align-items:center;
+  font:500 14px/1 var(--sans);color:var(--dark-muted);padding-top:4px;
+}
+.ft-links a{transition:color 150ms var(--ease)}
+.ft-links a:hover{color:var(--dark-ink)}
+.ft-legal{
+  margin-top:32px;padding-top:20px;border-top:1px solid rgba(250,249,245,.12);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font:400 13px/1.5 var(--sans);color:var(--dark-muted);
+}
+
+/* Responsive */
+@media (max-width:1023px){
+  .hero{min-height:auto;display:block;padding-top:calc(var(--nav-h) + 32px);padding-bottom:48px}
+  .hero-grid,.lab-grid,.grid-2,.qc-verify-band{grid-template-columns:minmax(0,1fr)}
+  .grid-4,.notes-strip,.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav__links{display:none}
+  .nav__toggle{display:inline-flex}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  section.band{padding:56px 0}
+  .brand__ver{display:none}
+  .card{padding:20px}
+  .hero-kpis,.grid-4,.notes-strip,.kpi-strip,.lab-stats{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hero-kpis{gap:16px}
+  .btn-row .btn{width:100%}
+  .wb-divider{display:none}
+  .bar-row,.length-row,.length-ticks-row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .length-ticks-row{display:none}
+  .bar-lbl span:last-child{white-space:normal}
   .bar-num{text-align:left}
+  .stack-seg{font-size:0}
   .mol-stage,.mol-stage.tall{height:290px}
+  .pill-btn,.pill-btn--quiet{min-height:40px;white-space:normal;line-height:1.3;padding:6px 12px}
+  .sample-head,.sample-sub,.sample-body{padding-left:16px;padding-right:16px}
+  .qc-verify-band{padding:16px}
+  .ft-links{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<div id="tip" class="chart-tip"></div>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <a href="#top" class="brand"><i></i>ArborForge <span>mut1b_v1 · HTML v0.6.1</span></a>
-    <nav class="nav" aria-label="导航">
-      <a href="#distribution">数据分布</a>
-      <a data-length-link hidden href="#lengths">推理对比</a>
-      <a href="#explorer">样本浏览</a>
-      <a href="#qc" data-qc-link hidden>工具调用</a>
-      <a href="#validation">有效性验证路线</a>
-      <a href="#lab3d">3D 物理基准</a>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳至正文</a>
+    <a href="#top" class="brand" aria-label="ArborForge 首页">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4.03 7.4l15.94 9.2M19.97 7.4L4.03 16.6" stroke="#C6613F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#C6613F"/></svg>
+      ArborForge<span class="brand__ver">mut1b_v1</span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a class="nav__link" href="#distribution">数据分布</a>
+      <a class="nav__link" data-length-link hidden href="#lengths">推理对比</a>
+      <a class="nav__link" href="#explorer">样本浏览</a>
+      <a class="nav__link" data-qc-link hidden href="#qc">工具调用</a>
+      <a class="nav__link" href="#validation">验证路线</a>
+      <a class="nav__link" href="#lab3d">3D 案例</a>
     </nav>
-    <div class="status-chip"><i></i>聚焦突变与序列生成 · 零 DPO</div>
+    <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="展开导航菜单">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
+<nav class="mobile-drawer" id="mobile-nav" aria-label="移动端导航">
+  <a href="#distribution">数据分布</a>
+  <a data-length-link hidden href="#lengths">推理对比</a>
+  <a href="#explorer">样本浏览</a>
+  <a data-qc-link hidden href="#qc">工具调用</a>
+  <a href="#validation">验证路线</a>
+  <a href="#lab3d">3D 案例</a>
+</nav>
+
+<div id="tip" class="chart-tip" role="status" aria-live="polite"></div>
+
 <main id="top">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-enter aria-labelledby="hero-h">
     <div class="wrap hero-grid">
-      <div>
-        <div class="hero-meta"><b>ArborForge 数据报告</b> · <code>mut1b_v1</code> · 2026-12-24 23:34 北京时间生产审计</div>
-        <h1>突变与序列生成<br>数据分布与评测计划</h1>
+      <div class="hero-copy">
+        <p class="hero-meta"><b>mut1b_v1</b> · 2026-12-24 23:34 北京时间生产审计</p>
+        <h1 id="hero-h">突变与序列生成<br>数据分布与评测计划</h1>
         <p class="hero-lead" id="snapshot-summary"></p>
-        <div class="kpis">
-          <div class="kpi"><div class="val teal" id="kpi-total">—</div><div class="lbl">生产分片 token 数<br>Qwen3-8B</div></div>
-          <div class="kpi"><div class="val" id="kpi-core">—</div><div class="lbl">快照中主干占比<br><span id="kpi-core-sub"></span></div></div>
-          <div class="kpi"><div class="val" id="kpi-budget">—</div><div class="lbl">轨道预算合计<br><span id="kpi-gap"></span></div></div>
+        <div class="hero-kpis">
+          <div class="hero-kpi"><div class="val is-accent" id="kpi-total">—</div><div class="lbl">生产分片 token 数<br>Qwen3-8B</div></div>
+          <div class="hero-kpi"><div class="val" id="kpi-core">—</div><div class="lbl">快照中主干占比<br><span id="kpi-core-sub"></span></div></div>
+          <div class="hero-kpi"><div class="val" id="kpi-budget">—</div><div class="lbl">轨道预算合计<br><span id="kpi-gap"></span></div></div>
         </div>
-        <details class="source-info"><summary>快照来源与报告版本</summary>
-          <code>scores/mut1b_v1_report_bundle.json</code><br>SHA-256 <code>a6b1bf648d56a0144274853322acbc69cb0ee7daa413b32c985c37b372ef25e4</code><br>生成时间 2026-12-25T02:37:45+00:00
-        </details>
-        <div class="hero-actions">
-          <a data-length-link hidden href="#lengths" class="btn btn-pri">比较推理长度</a>
-          <a href="#qc" class="btn btn-sec" data-qc-link hidden>看工具调用与复算</a>
-          <a href="#explorer" class="btn btn-sec">随机看样本</a>
+        <div class="btn-row">
+          <a href="#explorer" class="btn btn-pri">浏览真实样本<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8M6 2.5 9.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#distribution" class="btn btn-sec">查看数据分布</a>
-          <a href="#validation" class="btn btn-sec">看如何证明有效性</a>
         </div>
+        <details class="source-info">
+          <summary>快照来源与报告校验</summary>
+          <div class="source-info__body">scores/mut1b_v1_report_bundle.json<br>SHA-256 a6b1bf648d56a0144274853322acbc69cb0ee7daa413b32c985c37b372ef25e4<br>生成时间 2026-12-25T03:36:37+00:00</div>
+        </details>
       </div>
 
-      <div class="mol-card">
+      <div class="hero-specimen mol-card">
         <div class="mol-bar">
-          <div class="mol-title">历史预测示例 · CD3E_818BD8B3 <small>0.148 → 0.512 ipTM</small></div>
-          <div class="pill-row">
-            <button type="button" class="pill-btn active" data-hero-mode="overlay">Overlay</button>
-            <button type="button" class="pill-btn" data-hero-mode="wt">WT</button>
-            <button type="button" class="pill-btn" data-hero-mode="mut">Mutant</button>
-            <button type="button" class="pill-btn teal active" id="hero-spin">Spin</button>
+          <div class="mol-title">CD3E_818BD8B3 · B:Y111S <small>+0.3641 ipTM</small></div>
+          <div class="mol-ctrl">
+            <div class="seg" role="group" aria-label="Hero 结构视图">
+              <button type="button" class="pill-btn active" data-hero-mode="overlay">Overlay</button>
+              <button type="button" class="pill-btn" data-hero-mode="wt">WT</button>
+              <button type="button" class="pill-btn" data-hero-mode="mut">Mutant</button>
+            </div>
+            <button type="button" class="pill-btn pill-btn--quiet" id="hero-spin" aria-pressed="false">旋转</button>
           </div>
         </div>
-        <div class="mol-stage" id="hero-mol" aria-label="Interactive 3D view">
-          <div class="mol-legend"><span><b style="background:#8e9baa"></b>Target</span><span><b style="background:#c48a28"></b>7 热点</span><span><b style="background:#cbc3b5"></b>WT</span><span><b style="background:#1f6e5f"></b>B:Y111S</span></div>
-          <div class="mol-overlay-hint">拖动旋转 · 滚轮缩放 · 离线 ESMFold2 预测结构</div>
+        <div class="mol-stage" id="hero-mol" aria-label="CD3E_818BD8B3 野生型与突变体 3D 预测结构交互视图"></div>
+        <div class="mol-foot">
+          <div class="mol-swatches">
+            <span><i style="background:#8C897F"></i>Target</span>
+            <span><i style="background:#C6613F"></i>7 热点</span>
+            <span><i style="background:#D4CEC3"></i>WT</span>
+            <span><i style="background:#2D6A4F"></i>B:Y111S</span>
+          </div>
+          <span>拖动旋转 · 滚轮缩放 · ESMFold2 预测结构</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 1. DATA DISTRIBUTION -->
-  <section class="band" id="distribution">
+  <!-- 01 DATA DISTRIBUTION -->
+  <section class="band band--parchment" id="distribution" aria-labelledby="dist-h">
     <div class="wrap">
-      <div id="qa-review" class="grid-2" hidden style="margin-bottom:16px"></div>
-      <details class="length-notes" id="pi-samples" style="margin-bottom:26px" hidden>
-        <summary>对照查看 Pi 的实际回答和原始工具输出</summary>
-        <button id="pi-next" type="button" class="pill-btn teal">随机换一题</button>
-        <span id="pi-origin" class="length-small"></span>
-        <div class="grid-2" style="margin-top:12px">
-          <article class="card"><b>输入、脚本和执行结果</b><pre id="pi-question" style="font-size:12px;max-height:340px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere"></pre></article>
-          <article class="card-tint"><b>原脚本的回答</b><p id="pi-original" style="overflow-wrap:anywhere"></p><b>Pi 的回答</b><p id="pi-reply" style="overflow-wrap:anywhere"></p></article>
-        </div>
-      </details>
       <div class="sec-head">
         <div>
-          <span class="sec-num">01 · DATA DISTRIBUTION</span>
-          <h2>mut1b_v1 数据分布与轨道全景</h2>
-          <p>node038 的 48 个生产分片均已分词，按 text 字段统计。总量包含审计命中的记录。单轨数字经四舍五入，A5 和新增数值复核题单列。</p>
+          <span class="sec-idx">01</span>
+          <h2 id="dist-h">mut1b_v1 数据分布与轨道全景</h2>
+          <p>48 个生产分片均已完成 Qwen3-8B 全量分词，按 text 字段统计。总量包含审计命中的记录，单轨数字经四舍五入，A5 工具调用与数值复核题单独列出。</p>
         </div>
-        <div class="pill-row" role="group" aria-label="统计模式切换">
-          <button type="button" class="pill-btn teal active" data-dist-mode="live">隔离前快照</button>
-          <button type="button" class="pill-btn teal" data-dist-mode="target">轨道预算</button>
+        <div class="seg seg--light" role="group" aria-label="统计口径切换">
+          <button type="button" class="pill-btn accent active" data-dist-mode="live">隔离前快照</button>
+          <button type="button" class="pill-btn accent" data-dist-mode="target">轨道预算</button>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-          <b style="color:var(--ink);font-size:14.5px" id="dist-bar-title">主干 vs 辅助 Token 占比</b>
-          <span style="font:600 12.5px/1 var(--mono);color:var(--muted)" id="dist-bar-meta"></span>
+      <div class="card card--elevated" style="margin-bottom:24px">
+        <div class="dist-meta-row">
+          <b id="dist-bar-title">主干与辅助 token 占比</b>
+          <span id="dist-bar-meta"></span>
         </div>
         <div class="stack-bar" id="stack-group"></div>
         <div class="legend-row" id="legend-group"></div>
 
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:8px">
-          <b style="color:var(--ink);font-size:14px">Mid-Train 连续无标签语料 vs SFT 轻锚点指令</b>
-          <span style="font:600 12.5px/1 var(--mono);color:var(--muted)" id="split-bar-meta"></span>
+        <div class="dist-meta-row">
+          <b>Mid-Train 连续无标签语料 vs SFT 轻锚点指令</b>
+          <span id="split-bar-meta"></span>
         </div>
-        <div class="stack-bar" style="height:26px" id="stack-split"></div>
+        <div class="stack-bar stack-bar--thin" id="stack-split"></div>
 
-        <div id="track-bars" style="margin-top:16px"></div>
+        <div id="track-bars"></div>
       </div>
 
-      <div class="tbl" style="margin-bottom:18px">
+      <div class="tbl" style="margin-bottom:12px">
         <table>
           <thead>
             <tr>
@@ -323,216 +814,290 @@ button:disabled{opacity:.42;cursor:default}
         </table>
       </div>
 
-      <div class="grid-4" id="rebalance-notes" style="margin-bottom:18px"></div>
+      <h3 class="sub-h3" id="qa-subhead" hidden>数据复核与离线快照</h3>
+      <div id="qa-review" class="grid-2" hidden style="margin-bottom:18px"></div>
+      <details class="disclosure" id="pi-samples" style="margin-bottom:28px" hidden>
+        <summary>对照查看 Pi 的实际回答与原始工具输出</summary>
+        <div class="pill-row" style="margin-top:12px">
+          <button id="pi-next" type="button" class="pill-btn pill-btn--quiet accent">随机换一题</button>
+          <span id="pi-origin" style="font:400 13px/1.4 var(--mono);color:var(--muted)"></span>
+        </div>
+        <div class="grid-2" style="margin-top:14px">
+          <article class="card">
+            <b style="display:block;color:var(--ink);font:500 14px/1.3 var(--sans);margin-bottom:10px">输入、脚本和执行结果</b>
+            <pre id="pi-question" class="pre-pane" style="max-height:340px"></pre>
+          </article>
+          <article class="card--soft">
+            <b style="display:block;color:var(--ink);font:500 14px/1.3 var(--sans);margin-bottom:6px">原脚本的回答</b>
+            <p id="pi-original" style="margin:0 0 16px;font-size:14.5px;color:var(--body);overflow-wrap:anywhere"></p>
+            <b style="display:block;color:var(--ink);font:500 14px/1.3 var(--sans);margin-bottom:6px">Pi 的回答</b>
+            <p id="pi-reply" style="margin:0;font-size:14.5px;color:var(--body);overflow-wrap:anywhere"></p>
+          </article>
+        </div>
+      </details>
 
-      <div class="card-tint">
-        <b style="color:var(--ink);font-size:13.8px">原始分片的审计结果 · 隔离前</b>
-        <p style="margin:6px 0 0;font-size:13px;color:var(--body)" id="firewall-desc"></p>
+      <div class="notes-strip" id="rebalance-notes"></div>
+
+      <div class="card--soft">
+        <b style="color:var(--ink);font:500 15px/1.3 var(--sans)">原始分片审计结果（隔离前）</b>
+        <p style="margin:8px 0 0;font:400 14.5px/1.65 var(--body)" id="firewall-desc"></p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="lengths" hidden>
+  <!-- 02 RESPONSE LENGTH & QUALITY -->
+  <section class="band band--paper" id="lengths" hidden aria-labelledby="len-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="sec-num">01B · RESPONSE LENGTH &amp; QUALITY</span>
-          <h2>回答有多长，多少内容在重复？</h2>
-          <p>以模型实际要写出的回答为主。M2 的中位数高于简答数学和函数题，低于两组 R1 长推理样本。不同任务的验证标准不同，不能按字数给质量排名。</p>
+          <span class="sec-idx">02</span>
+          <h2 id="len-h">回答长度与文本复用对比</h2>
+          <p>以模型实际生成的回答长度为主。M2 的中位数高于简答数学和函数题，低于两组 R1 长推理样本。不同任务的验证标准各异，不能按字数判断质量高低。</p>
         </div>
-        <div class="pill-row">
-          <button class="pill-btn teal active" data-length="answer">回答</button>
-          <button class="pill-btn teal" data-length="explanation">解释段</button>
-          <button class="pill-btn teal" data-length="prompt">输入</button>
-          <button class="pill-btn teal" data-length="total">输入 + 回答</button>
+        <div class="seg" role="group" aria-label="长度维度切换">
+          <button type="button" class="pill-btn accent active" data-length="answer">回答</button>
+          <button type="button" class="pill-btn accent" data-length="explanation">解释段</button>
+          <button type="button" class="pill-btn accent" data-length="prompt">输入</button>
+          <button type="button" class="pill-btn accent" data-length="total">输入 + 回答</button>
         </div>
       </div>
-      <div class="card">
-        <div id="length-caption"></div>
+
+      <div class="card card--elevated" style="margin-bottom:24px">
+        <div class="length-legend">
+          <div id="length-caption"></div>
+          <div class="length-key">
+            <span><i style="background:var(--accent)"></i>mut1b_v1 轨道</span>
+            <span><i style="background:var(--stone)"></i>公开基准对照</span>
+            <span><i class="dashed"></i>4,096 tokens</span>
+          </div>
+        </div>
+        <div class="length-ticks-row" aria-hidden="true">
+          <div></div>
+          <div class="length-ticks">
+            <span style="left:7.69%">16</span>
+            <span style="left:23.08%">64</span>
+            <span style="left:38.46%">256</span>
+            <span style="left:53.85%">1k</span>
+            <span style="left:69.23%;color:var(--accent)">4k</span>
+            <span style="left:84.62%">16k</span>
+            <span style="left:100%;transform:translateX(-100%)">65k</span>
+          </div>
+          <div style="text-align:right;font:400 12px/1 var(--mono);color:var(--muted)">P50 / P10–P90</div>
+        </div>
         <div id="length-bars"></div>
-        <p class="length-small">横轴采用对数刻度，浅色区间为 P10 至 P90，圆点为中位数，竖虚线标记 4,096 tokens。无独立解释标签时留空。标签覆盖数可能小于回答总数。</p>
+        <p class="length-note">横轴为对数刻度，浅色条带表示 P10 至 P90，圆点为中位数，虚线标出 4,096 tokens。无独立解释标签时留空，标签覆盖数可能小于回答总数。</p>
       </div>
-      <div class="tbl" style="margin-top:16px">
-        <table style="min-width:830px">
-          <thead><tr><th>样本</th><th>回答数</th><th>输入 P50</th><th>回答 P50</th><th>回答 P90</th><th>解释 P50</th><th>合计 &gt; 4096</th><th>共享片段</th></tr></thead>
+
+      <div class="tbl" style="margin-bottom:24px">
+        <table>
+          <thead><tr><th>样本</th><th style="text-align:right">回答数</th><th style="text-align:right">输入 P50</th><th style="text-align:right">回答 P50</th><th style="text-align:right">回答 P90</th><th style="text-align:right">解释 P50</th><th style="text-align:right">合计 &gt; 4096</th><th style="text-align:right">共享片段</th></tr></thead>
           <tbody id="length-rows"></tbody>
         </table>
       </div>
-      <div class="grid-2" style="margin:18px 0">
-        <div class="card-tint">
-          <b>M2 · 篇幅与多样性</b>
-          <p>2,842 条回答各不相同，但只有 2,370 个不同的输入。其中 310 个输入对应多个答案，多解未必互相矛盾。抽样中，M2 回答的共享片段比例中位数为 71.4%，更短的 M3 为 9.2%。这反映固定措辞的复用程度，无法判定生物学正确性。</p>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <b style="display:block;color:var(--ink);font:500 15.5px/1.3 var(--sans);margin-bottom:8px">M2 · 篇幅与多样性</b>
+          <p style="margin:0;font:400 15px/1.66 var(--body)">2,842 条回答各不相同，但只有 2,370 个不同的输入。其中 310 个输入对应多个答案，多解未必互相矛盾。抽样中，M2 回答的共享片段比例中位数为 71.4%，更短的 M3 为 9.2%。该指标反映固定措辞复用程度，无法判定生物学正确性。</p>
         </div>
-        <div class="card-tint">
-          <b>A5 · 脚本可复算，表达仍集中</b>
-          <p>脚本调用样本的共享比例达 93.7%，包含 JSON、解析代码等必要格式。工具返回后的作答为 41.0%。执行核对能验证这道题的数字，仍需在未见脚本上分别检查调用、执行与解释是否正确。</p>
+        <div class="card">
+          <b style="display:block;color:var(--ink);font:500 15.5px/1.3 var(--sans);margin-bottom:8px">A5 · 脚本可复算，表达仍集中</b>
+          <p style="margin:0;font:400 15px/1.66 var(--body)">脚本调用样本的共享比例达 93.7%，包含 JSON 与解析代码等必要格式；工具返回后的作答为 41.0%。执行核对能验证当前题目的数字，仍需在未见脚本上分别检查调用、执行与解释是否正确。</p>
         </div>
       </div>
-      <details class="length-notes">
-        <summary>抽样、复用指标和公开数据来源</summary>
-        <p>按 Qwen3-8B 原分词器分别编码输入和回答，不加聊天模板。合计为两者之和。解释段只取第一组完整的 think 或 rationale 标签内容。这里的 4,096 是比较阈值，实际训练还需要计入模板和特殊符号。</p>
-        <p>服务器各 SFT 轨道取全量。A5 各步骤固定种子抽取 2,048 条。每组从不同输入抽取 128 个回答，对每个回答滑动长度为 8 的 token 窗口，统计也见于组内其他回答的比例，再取中位数。短于 8 tokens 的回答不纳入此项。公共术语、语种、程序语法与输出格式都会影响结果。</p>
-        <p><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K main</a> 按训练集完整解答计数。<a href="https://huggingface.co/datasets/google-research-datasets/mbpp">MBPP full</a> 只计参考代码，374 题都附有测试，本次未运行。两者均用完整训练集。</p>
-        <p><a href="https://huggingface.co/datasets/open-r1/OpenR1-Math-220k">OpenR1-Math default</a> 和 <a href="https://huggingface.co/datasets/open-r1/codeforces-cots">Codeforces-CoTs solutions</a> 各把训练集分为 32 个区间，每区随机抽连续 16 条，读取 messages 中的回答。前者经数据提供方做答案核验。后者未按正确性筛选，512 条中 26 条因长度结束，共 128 个不同输入。每题只取第一条时回答中位数为 15,355。抽样结果不能代表全部数学和代码数据。</p>
+
+      <details class="disclosure">
+        <summary>抽样、复用指标与公开数据来源</summary>
+        <p>按 Qwen3-8B 原分词器分别编码输入和回答，不加聊天模板；合计为两者之和。解释段只取第一组完整的 think 或 rationale 标签内容。这里的 4,096 是比较阈值，实际训练仍需计入模板和特殊符号。</p>
+        <p>服务器各 SFT 轨道取全量。A5 各步骤固定种子抽取 2,048 条。每组从不同输入抽取 128 个回答，对每个回答滑动长度为 8 的 token 窗口，统计同时出现在组内其他回答中的比例并取中位数。短于 8 tokens 的回答不纳入计算。公共术语、语种、程序语法与输出格式都会影响该值。</p>
+        <p><a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K main</a> 按训练集完整解答计数；<a href="https://huggingface.co/datasets/google-research-datasets/mbpp">MBPP full</a> 只计参考代码，374 题附有测试（本次未运行），两者均使用完整训练集。</p>
+        <p><a href="https://huggingface.co/datasets/open-r1/OpenR1-Math-220k">OpenR1-Math default</a> 和 <a href="https://huggingface.co/datasets/open-r1/codeforces-cots">Codeforces-CoTs solutions</a> 各把训练集划分为 32 个区间，每区随机抽取连续 16 条，读取 messages 中的回答。前者经提供方核验答案；后者未按正确性筛选，512 条中有 26 条因长度截断，共 128 个不同输入，每题仅取首条时回答中位数为 15,355。抽样结果不代表全部数学和代码数据。</p>
       </details>
-      <div id="score-extra" class="card" style="margin-top:24px" hidden>
-        <div class="sec-head">
-          <div><span class="sec-num">ΔipTM · 独立数值复核</span><h2>显示的差值为什么可能相差一位？</h2><p id="score-info"></p></div>
-          <button class="btn btn-pri" id="next-check">换一道复核题</button>
+
+      <div id="score-extra" class="card" style="margin-top:28px" hidden>
+        <div class="sec-head" style="margin-bottom:18px">
+          <div>
+            <span class="sec-idx">ΔipTM 独立数值复核</span>
+            <h3 style="font:400 24px/1.25 var(--serif);color:var(--ink);margin:0">四舍五入与差值复算示例</h3>
+            <p id="score-info" style="font-size:14.5px;margin-top:8px"></p>
+          </div>
+          <button type="button" class="btn btn-sec" id="next-check">换一道复核题</button>
         </div>
-        <pre class="sample-body" id="check-content"></pre>
-        <p class="length-small">12,925 份 M2 案例正文中，12,750 份可提取两端分数和报告差值。按四位小数复算，68 份相差 0.0001。独立舍入可以解释该量级，不能直接判错。练习中标明“模拟抄录值”的列专供纠错。<a href="https://www.ebi.ac.uk/training/online/courses/alphafold/inputs-and-outputs/evaluating-alphafolds-predicted-structures-using-confidence-scores/confidence-scores-in-alphafold-multimer/">ipTM 是预测置信度指标</a>，不能据此认定实验亲和力变化。</p>
+        <pre class="pre-pane" id="check-content"></pre>
+        <p class="length-note">12,925 份 M2 案例正文中，12,750 份可提取两端分数和报告差值。按四位小数复算，68 份相差 0.0001，独立舍入可以解释该量级，不能直接判错。练习中标明“模拟抄录值”的列专供纠错。<a href="https://www.ebi.ac.uk/training/online/courses/alphafold/inputs-and-outputs/evaluating-alphafolds-predicted-structures-using-confidence-scores/confidence-scores-in-alphafold-multimer/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">ipTM 是预测置信度指标</a>，不能据此认定实验亲和力变化。</p>
       </div>
     </div>
   </section>
 
-  <!-- 2. RANDOM REAL SAMPLE EXPLORER -->
-  <section class="band" id="explorer">
+  <!-- 03 REAL SAMPLE EXPLORER -->
+  <section class="band band--parchment" id="explorer" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="sec-num">02 · REAL SAMPLE EXPLORER</span>
-          <h2>随机浏览样本</h2>
+          <span class="sec-idx">03</span>
+          <h2 id="exp-h">真实样本浏览器</h2>
           <p id="sample-summary"></p>
         </div>
-        <div class="pill-row">
-          <button type="button" class="btn btn-rust" id="btn-random-sample">🎲 随机展示一条样本</button>
-        </div>
+        <button type="button" class="btn btn-pri" id="btn-random-sample">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          随机展示一条样本
+        </button>
       </div>
 
-      <div class="pill-row" id="origin-filters" style="margin-bottom:12px"></div>
-      <div class="explorer-toolbar">
-        <div class="pill-row" id="group-filters">
+      <div class="workbench-bar">
+        <div class="pill-row" id="origin-filters"></div>
+        <span class="wb-divider" aria-hidden="true"></span>
+        <div class="seg" id="group-filters" role="group" aria-label="轨道分组">
           <button type="button" class="pill-btn active" data-grp="all">全部轨道</button>
-          <button type="button" class="pill-btn teal" data-grp="core">主干 M1–M6（突变与序列生成）</button>
+          <button type="button" class="pill-btn accent" data-grp="core">主干 M1–M6</button>
           <button type="button" class="pill-btn" data-grp="aux">辅助 A1–A3</button>
         </div>
-        <div class="pill-row" id="split-filters">
+        <span class="wb-divider" aria-hidden="true"></span>
+        <div class="seg" id="split-filters" role="group" aria-label="语料形态">
           <button type="button" class="pill-btn active" data-split="all">全部形态</button>
-          <button type="button" class="pill-btn teal" data-split="pretrain">Mid-Train 连续语料</button>
-          <button type="button" class="pill-btn" data-split="sft">SFT 轻锚点指令</button>
+          <button type="button" class="pill-btn accent" data-split="pretrain">Mid-Train</button>
+          <button type="button" class="pill-btn" data-split="sft">SFT</button>
         </div>
       </div>
 
-      <div class="pill-row" id="track-filters" style="margin-bottom:14px"></div>
+      <div class="pill-row" id="track-filters" style="margin-bottom:18px"></div>
 
       <div class="sample-shell">
         <div class="sample-head">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="pill-row">
             <span class="sample-id" id="s-id">—</span>
-            <span class="tag tag-teal" id="s-track">—</span>
-            <span class="tag tag-amber" id="s-view">—</span>
-            <span class="tag tag-slate" id="s-split">—</span>
-            <span class="tag tag-rust" id="s-verdict" style="display:none">—</span>
+            <span class="tag tag-accent" id="s-track">—</span>
+            <span class="tag tag-stone" id="s-view">—</span>
+            <span class="tag tag-stone" id="s-split">—</span>
+            <span class="tag tag-sage" id="s-verdict" style="display:none">—</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span style="font:600 12px/1 var(--mono);color:var(--muted)" id="s-counter">0 / 0</span>
-            <button type="button" class="pill-btn" id="btn-prev-sample">← 上一条</button>
-            <button type="button" class="pill-btn" id="btn-next-sample">下一条 →</button>
-            <button type="button" class="pill-btn" id="btn-expand-sample">展开文本</button>
-            <button type="button" class="pill-btn" id="btn-copy-sample">复制所示文本</button>
+          <div class="pill-row">
+            <span style="font:400 13px/1 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums" id="s-counter">0 / 0</span>
+            <button type="button" class="pill-btn pill-btn--quiet" id="btn-prev-sample">← 上一条</button>
+            <button type="button" class="pill-btn pill-btn--quiet" id="btn-next-sample">下一条 →</button>
+            <button type="button" class="pill-btn pill-btn--quiet" id="btn-expand-sample">展开文本</button>
+            <button type="button" class="pill-btn pill-btn--quiet" id="btn-copy-sample">复制所示文本</button>
           </div>
         </div>
-        <div style="font-size:12.2px;color:var(--muted);margin-bottom:10px;display:flex;gap:18px;flex-wrap:wrap" id="s-meta"></div>
+        <div class="sample-sub" id="s-meta"></div>
         <div class="sample-body" id="s-body"></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="qc" hidden>
+  <!-- 04 A5 LOCAL TOOL USE -->
+  <section class="band band--paper" id="qc" hidden aria-labelledby="qc-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="sec-num">02B · A5 / LOCAL TOOL USE</span>
-          <h2>让脚本计算，让答案可以复查</h2>
+          <span class="sec-idx">04</span>
+          <h2 id="qc-h">脚本复算与工具调用样本</h2>
           <p id="qc-summary"></p>
         </div>
         <div class="pill-row" id="qc-actions">
-          <button class="pill-btn teal active" data-engine="all">全部</button>
-          <button class="pill-btn teal" data-engine="python">Python</button>
-          <button class="pill-btn teal" data-engine="bash">Bash</button>
-          <button class="btn btn-pri" id="qc-next">随机换一例</button>
+          <div class="seg" role="group" aria-label="脚本语言筛选">
+            <button type="button" class="pill-btn accent active" data-engine="all">全部</button>
+            <button type="button" class="pill-btn accent" data-engine="python">Python</button>
+            <button type="button" class="pill-btn accent" data-engine="bash">Bash</button>
+          </div>
+          <button type="button" class="btn btn-pri" id="qc-next">随机换一例</button>
         </div>
       </div>
-      <div class="grid-4" id="qc-numbers" style="margin-bottom:16px"></div>
-      <div class="card">
-        <div class="pill-row" style="justify-content:space-between;margin-bottom:16px">
-          <b id="qc-case"></b><span class="tag tag-teal" id="qc-position"></span>
+
+      <div class="kpi-strip" id="qc-numbers"></div>
+
+      <div class="card card--elevated">
+        <div class="pill-row" style="justify-content:space-between;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border)">
+          <b id="qc-case" style="font:500 15px/1.3 var(--mono);color:var(--ink)"></b>
+          <span class="tag tag-sage" id="qc-position"></span>
         </div>
         <div class="grid-2">
           <div>
-            <b>1　任务与输入</b>
-            <p id="qc-question"></p>
-            <pre id="qc-input"></pre>
-            <b>2　统计口径</b>
-            <p id="qc-method"></p>
+            <div class="qc-step">
+              <span class="qc-step__label">1　任务与输入</span>
+              <p id="qc-question" class="qc-prose" style="margin-bottom:12px"></p>
+              <pre id="qc-input" class="qc-input-pane"></pre>
+            </div>
+            <div class="qc-step">
+              <span class="qc-step__label">2　统计口径</span>
+              <p id="qc-method" class="qc-prose"></p>
+            </div>
           </div>
           <div>
-            <b>3　脚本与命令</b>
-            <pre id="qc-code"></pre>
-            <code id="qc-command"></code>
-            <p style="margin-bottom:6px"><b>4　执行时记录的标准输出</b></p>
-            <pre id="qc-output"></pre>
+            <div class="qc-step">
+              <span class="qc-step__label">3　脚本与命令</span>
+              <pre id="qc-code" class="qc-code-pane"></pre>
+              <code id="qc-command" class="qc-cmd"></code>
+            </div>
+            <div class="qc-step">
+              <span class="qc-step__label">4　执行时记录的标准输出</span>
+              <pre id="qc-output" class="qc-stdout"></pre>
+            </div>
           </div>
         </div>
-        <div class="card-tint" aria-live="polite">
-          <b>5　复核最后一列</b>
-          <p id="qc-check"></p>
-          <b>6　结论</b>
-          <p id="qc-answer" style="margin-bottom:0"></p>
+        <div class="qc-verify-band" aria-live="polite">
+          <div>
+            <span class="qc-step__label" style="margin-bottom:0">5　复核最后一列</span>
+            <p id="qc-check"></p>
+          </div>
+          <div>
+            <span class="qc-step__label" style="margin-bottom:0">6　结论</span>
+            <p id="qc-answer"></p>
+          </div>
         </div>
       </div>
-      <p id="qc-counts"></p>
-      <details>
+
+      <p id="qc-counts" style="margin:20px 0 12px;font:400 14.5px/1.65 var(--body)"></p>
+      <details class="disclosure">
         <summary>查看数据格式与验证范围</summary>
-        <p>Mid-Train 每篇包含一道完整的算例。SFT 每题分两条，第一条在简短说明后给出工具调用，第二条读取工具返回值并作答。工具输出只放在第二条的输入中。示例经过排版，浏览器不会执行代码。</p>
-        <p>样本来自规则生成的短 FASTA 文件。留出集按脚本文本的 SHA-256 划分，避免同一份脚本跨集合。相似模板仍可能出现在不同集合中。执行核对只说明这些输入的标签一致，模型的工具调用准确率、执行成功率和答案正确率仍需分别测量。</p>
-        <code id="qc-hash"></code>
+        <p>Mid-Train 每篇包含一道完整的算例。SFT 每题分两条：第一条在简短说明后给出工具调用，第二条读取工具返回值并作答。工具输出只放在第二条的输入中。示例经过排版，浏览器不会执行代码。</p>
+        <p>样本来自规则生成的短 FASTA 文件。留出集按脚本文本的 SHA-256 划分，避免同一份脚本跨集合；相似模板仍可能出现在不同集合中。执行核对只说明这些输入的标签一致，模型的工具调用准确率、执行成功率和答案正确率仍需分别测量。</p>
+        <code id="qc-hash" class="qc-hash"></code>
       </details>
     </div>
   </section>
 
-  <!-- 3. HOW TO PROVE EFFECTIVENESS -->
-  <section class="band" id="validation">
+  <!-- 05 VALIDATION PLAN -->
+  <section class="band band--parchment" id="validation" aria-labelledby="val-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="sec-num">03 · EFFECTIVENESS PROOF PLAN</span>
-          <h2>如何证明这些数据有效？训练后 Benchmark 验证路线</h2>
-          <p>本快照没有 <code>mut1b_v1</code> 的训练后成绩。历史基线只提供对照，虚线表示拟议门槛。报告时应给出同一测试集上的配对差值与置信区间，并单独说明失败样本。ipTM 是模型预测的置信度，不能证明实验亲和力提高。</p>
+          <span class="sec-idx">05</span>
+          <h2 id="val-h">训练后 Benchmark 验证路线</h2>
+          <p>本快照尚未包含 <code>mut1b_v1</code> 的训练后成绩。历史基线仅作对照，虚线柱表示拟议门槛；报告时应给出同一测试集上的配对差值与置信区间，并单独列出失败样本。ipTM 为模型预测置信度，不能证明实验亲和力提高。</p>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:20px">
-        <div class="card" style="border-top:3px solid var(--teal)">
-          <span class="tag tag-teal" style="margin-bottom:8px">核心命题 1</span>
-          <b style="display:block;font-size:15.5px;color:var(--ink);margin-bottom:6px">突变与序列编辑增强，能否让盲折物理指标变好？</b>
-          <p style="margin:0;font-size:13.4px;color:var(--body)">待核对留出集重叠后，在 40 个评测父本（<code>Mutation-ipTM Bench v1</code>）上，不依赖任何工具，只给目标/亲本序列与热点，让模型直接生成点突变；通过 ESMFold2 盲折检查 <code>valid@1</code>、正收益比例 <code>pos%</code>、平均 <code>ΔipTM</code>、无条件最优 <code>uBest ΔipTM</code> 与冲突/BUNS 修复率，必须显著超越随机基线、Base Qwen3-8B 与旧版 SFT。</p>
+      <div class="grid-2" style="margin-bottom:24px">
+        <div class="prop-card">
+          <span class="prop-num">01</span>
+          <h3>突变与序列编辑增强，能否让盲折物理指标变好？</h3>
+          <p>待核对留出集重叠后，在 40 个评测父本（<code>Mutation-ipTM Bench v1</code>）上不依赖任何工具，只给目标/亲本序列与热点让模型直接生成点突变；通过 ESMFold2 盲折检查 <code>valid@1</code>、正收益比例 <code>pos%</code>、平均 <code>ΔipTM</code>、无条件最优 <code>uBest ΔipTM</code> 与冲突/BUNS 修复率，须超越随机基线、Base Qwen3-8B 与旧版 SFT。</p>
         </div>
-        <div class="card" style="border-top:3px solid var(--slate)">
-          <span class="tag tag-slate" style="margin-bottom:8px">核心命题 2</span>
-          <b style="display:block;font-size:15.5px;color:var(--ink);margin-bottom:6px">辅助数据能否改善泛化并减少遗忘？</b>
-          <p style="margin:0;font-size:13.4px;color:var(--body)">在 <code>Benchmark v1</code> 上同步验证三项非重叠能力：① <code>ProteinGym DMS</code> 跨蛋白家族突变适应度相关性（<code>Spearman</code>）；② <code>3D Local Inpainting</code> 局部环区重设计骨架保持率与 <code>ipTM</code>；③ <code>GPQA-Bio</code>、<code>ProteinLMBench</code> 与时间截断后的 <code>RCSB Temporal</code> 折类/界面诊断，确保不出现灾难性遗忘。</p>
+        <div class="prop-card">
+          <span class="prop-num">02</span>
+          <h3>辅助数据能否改善泛化并减少遗忘？</h3>
+          <p>在 <code>Benchmark v1</code> 上同步验证三项非重叠能力：① <code>ProteinGym DMS</code> 跨蛋白家族突变适应度相关性（<code>Spearman</code>）；② <code>3D Local Inpainting</code> 局部环区重设计骨架保持率与 <code>ipTM</code>；③ <code>GPQA-Bio</code>、<code>ProteinLMBench</code> 与时间截断后的 <code>RCSB Temporal</code> 折类与界面诊断。</p>
         </div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:22px">
-        <div class="step-card"><span class="sn">STAGE A</span><b>受控消融对照</b><p>同底座 Qwen3-8B 全量参数下对比：Base → 仅 Auxiliary → 仅 Core → <b>mut1b_v1 Mid-Train</b> → <b>Mid-Train + SFT</b>，隔离主干与辅助贡献。</p></div>
-        <div class="step-card"><span class="sn">STAGE B</span><b>40 父本盲折打分</b><p>固定 20 晶体 + 10 CD3E + 10 SKEMPI 未见父本，ESMFold2 盲折全部候选突变，杜绝 Oracle 筛优，直接报告 CI95 与胜率。</p></div>
-        <div class="step-card"><span class="sn">STAGE C</span><b>跨家族 DMS 与 Inpaint</b><p>检验训练数据之外的 4 个 ProteinGym DMS assay 排序相关性与 15 个局部环区 Inpainting 的预测结构指标。</p></div>
-        <div class="step-card"><span class="sn">STAGE D</span><b>时间截断与防遗忘</b><p>全部采用 <code>2025-07-01</code> 之后发布的新晶体与 <code>Prot2Text test</code>、<code>GPQA-Bio</code>、<code>ProteinLMBench</code> 守住通用生物常识。</p></div>
+      <div class="grid-4" style="margin-bottom:28px">
+        <div class="step-card"><span class="sn">STAGE A</span><h3>受控消融对照</h3><p>同底座 Qwen3-8B 全量参数下对比：Base → 仅 Auxiliary → 仅 Core → <strong>mut1b_v1 Mid-Train</strong> → <strong>Mid-Train + SFT</strong>，隔离主干与辅助贡献。</p></div>
+        <div class="step-card"><span class="sn">STAGE B</span><h3>40 父本盲折打分</h3><p>固定 20 晶体 + 10 CD3E + 10 SKEMPI 未见父本，ESMFold2 盲折全部候选突变，杜绝 Oracle 筛优，直接报告 CI95 与胜率。</p></div>
+        <div class="step-card"><span class="sn">STAGE C</span><h3>跨家族 DMS 与 Inpaint</h3><p>检验训练数据之外的 4 个 ProteinGym DMS assay 排序相关性与 15 个局部环区 Inpainting 的预测结构指标。</p></div>
+        <div class="step-card"><span class="sn">STAGE D</span><h3>时间截断与防遗忘</h3><p>全部采用 <code>2025-07-01</code> 之后发布的新晶体与 <code>Prot2Text test</code>、<code>GPQA-Bio</code>、<code>ProteinLMBench</code> 检验通用生物常识。</p></div>
       </div>
 
-      <div class="card" style="margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <b style="color:var(--ink);font-size:14.8px">Mutation-ipTM Bench v1（40 个评测父本）· 历史实测锚点 vs mut1b_v1 验收门槛</b>
-          <span style="font-size:12px;color:var(--muted)">悬停柱状图查看详情 · 虚线为待回填验收门槛</span>
+      <div class="card card--elevated" style="margin-bottom:20px">
+        <div class="dist-meta-row" style="margin-bottom:14px">
+          <b>Mutation-ipTM Bench v1（40 个评测父本）· 历史实测锚点 vs 拟议验收门槛</b>
+          <span>悬停柱状图查看详情 · 虚线柱为待回填门槛</span>
         </div>
         <div class="svg-wrap" id="chart-miptm"></div>
       </div>
 
-      <div class="tbl" style="margin-bottom:20px">
-        <table>
+      <div class="tbl" style="margin-bottom:28px">
+        <table style="min-width:860px">
           <thead>
             <tr>
               <th>模型 / 实验组</th>
@@ -550,9 +1115,9 @@ button:disabled{opacity:.42;cursor:default}
         </table>
       </div>
 
-      <h3 style="font:600 18px/1.3 var(--serif);color:var(--ink);margin:20px 0 10px">跨家族泛化与防遗忘护栏（Benchmark v1 实测锚点）</h3>
+      <h3 class="sub-h3" style="margin-top:8px">跨家族泛化与防遗忘护栏（Benchmark v1 实测锚点）</h3>
       <div class="tbl">
-        <table>
+        <table style="min-width:860px">
           <thead>
             <tr>
               <th>模型</th>
@@ -573,19 +1138,19 @@ button:disabled{opacity:.42;cursor:default}
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE 3D PHYSICAL BENCHMARK CASES -->
-  <section class="band" id="lab3d">
+  <!-- 06 3D ATOMIC BENCHMARK CASES -->
+  <section class="band band--paper" id="lab3d" aria-labelledby="lab-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <span class="sec-num">04 · 3D ATOMIC VERIFICATION STANDARD</span>
-          <h2>历史案例的 3D 预测对比</h2>
+          <span class="sec-idx">06</span>
+          <h2 id="lab-h">历史案例的 3D 预测对比</h2>
           <p>这三个历史案例展示 ESMFold2 的预测结构和评分变化，供对照阅读。<code>mut1b_v1</code> 的结果仍待训练后评测。</p>
         </div>
-        <div class="pill-row">
-          <button type="button" class="pill-btn teal active" data-case="c1">CD3E_818BD8B3 (+0.3641)</button>
-          <button type="button" class="pill-btn teal" data-case="c2a">CD3E_F93338D7 (+0.1841)</button>
-          <button type="button" class="pill-btn teal" data-case="c2b">PDB 2HTH (+0.0706)</button>
+        <div class="seg" role="group" aria-label="3D 案例切换">
+          <button type="button" class="pill-btn accent active" data-case="c1">CD3E_818BD8B3 (+0.3641)</button>
+          <button type="button" class="pill-btn accent" data-case="c2a">CD3E_F93338D7 (+0.1841)</button>
+          <button type="button" class="pill-btn accent" data-case="c2b">PDB 2HTH (+0.0706)</button>
         </div>
       </div>
 
@@ -593,28 +1158,57 @@ button:disabled{opacity:.42;cursor:default}
         <div class="mol-card">
           <div class="mol-bar">
             <div class="mol-title" id="lab-title">—</div>
-            <div class="pill-row">
-              <button type="button" class="pill-btn active" data-lab-mode="overlay">Overlay</button>
-              <button type="button" class="pill-btn" data-lab-mode="wt">WT</button>
-              <button type="button" class="pill-btn" data-lab-mode="mut">Mutant</button>
-              <button type="button" class="pill-btn teal" id="lab-focus">聚焦突变位点</button>
-              <button type="button" class="pill-btn" id="lab-full">全景</button>
-              <button type="button" class="pill-btn" id="lab-spin">Spin</button>
+            <div class="mol-ctrl">
+              <div class="seg" role="group" aria-label="3D 视图模式">
+                <button type="button" class="pill-btn active" data-lab-mode="overlay">Overlay</button>
+                <button type="button" class="pill-btn" data-lab-mode="wt">WT</button>
+                <button type="button" class="pill-btn" data-lab-mode="mut">Mutant</button>
+              </div>
+              <button type="button" class="pill-btn pill-btn--quiet accent" id="lab-focus">聚焦位点</button>
+              <button type="button" class="pill-btn pill-btn--quiet" id="lab-full">全景</button>
+              <button type="button" class="pill-btn pill-btn--quiet" id="lab-spin" aria-pressed="false">旋转</button>
             </div>
           </div>
-          <div class="mol-stage tall" id="lab-mol">
-            <div class="mol-overlay-hint">拖动旋转 · 滚轮缩放 · ESMFold2 预测结构</div>
+          <div class="mol-stage tall" id="lab-mol" aria-label="历史案例 3D 预测结构交互对比视图"></div>
+          <div class="mol-foot">
+            <div class="mol-swatches">
+              <span><i style="background:#8C897F"></i>Target</span>
+              <span><i style="background:#C6613F"></i>热点</span>
+              <span><i style="background:#D4CEC3"></i>WT</span>
+              <span><i style="background:#2D6A4F"></i>Mutant</span>
+            </div>
+            <span>拖动旋转 · 滚轮缩放 · ESMFold2 预测结构</span>
           </div>
         </div>
-        <div class="card" id="lab-panel" style="display:flex;flex-direction:column;justify-content:space-between"></div>
+        <div class="card lab-panel" id="lab-panel"></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap ft">
-  <div><b>ArborForge</b> · <code>mut1b_v1</code> 数据与验证技术报告（HTML 主版本 v0.6.1）· 2026-12-24 23:34 北京时间生产审计</div>
-  <div>离线快照 · 只计 Mid-Train 与 SFT · 评测结果按版本单列</div>
+<footer class="closing">
+  <div class="wrap">
+    <div class="ft-in">
+      <div>
+        <div class="ft-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4.03 7.4l15.94 9.2M19.97 7.4L4.03 16.6" stroke="#C6613F" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#C6613F"/></svg>
+          ArborForge · mut1b_v1
+        </div>
+        <p class="ft-meta">数据与验证技术报告（HTML v0.7.0）· 2026-12-24 23:34 北京时间生产审计<br>离线单文件报告 · 仅计 Mid-Train 与 SFT · 评测结果按版本单列</p>
+      </div>
+      <nav class="ft-links" aria-label="页脚导航">
+        <a href="#top">回到顶部</a>
+        <a href="#distribution">数据分布</a>
+        <a href="#explorer">样本浏览</a>
+        <a href="#validation">验证路线</a>
+        <a href="#lab3d">3D 案例</a>
+      </nav>
+    </div>
+    <div class="ft-legal">
+      <span>ArborForge · mut1b_v1</span>
+      <span>Tokenizer: Qwen/Qwen3-8B</span>
+    </div>
+  </div>
 </footer>
 
 <script>/*!
@@ -631,61 +1225,81 @@ const REPORT = {"qa": {"after": {"by_rule": {}, "checked": 686672, "conflicting_
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtPct = (v, d=1) => (v == null ? '待回填' : (v * 100).toFixed(d) + '%');
 const fmtNum = (v, d=4, sign=false) => (v == null ? '待回填' : ((sign && v >= 0 ? '+' : '') + v.toFixed(d)));
+const num = n => n.toLocaleString('en-US');
 
-// Progress bar
-const prog = document.getElementById('progress');
-window.addEventListener('scroll', () => {
-  const h = document.documentElement;
-  prog.style.transform = 'scaleX(' + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)).toFixed(4) + ')';
-}, {passive:true});
+// Mobile navigation drawer
+const navToggle = document.getElementById('nav-toggle');
+const mobileNav = document.getElementById('mobile-nav');
+function closeMobileNav(){
+  mobileNav.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
+navToggle.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(open));
+});
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileNav(); });
 
 // Tooltip
 const tip = document.getElementById('tip');
 function showTip(e, html){
-  tip.innerHTML = html; tip.style.opacity = '1';
+  tip.innerHTML = html;
+  tip.style.opacity = '1';
   const r = tip.getBoundingClientRect();
   tip.style.left = Math.min(window.innerWidth - r.width - 12, Math.max(10, e.clientX + 14)) + 'px';
   tip.style.top = Math.min(window.innerHeight - r.height - 12, Math.max(10, e.clientY + 14)) + 'px';
 }
 function hideTip(){ tip.style.opacity = '0'; }
 
-// ---------- Section 1: Data Distribution ----------
+// ---------- Section 01: Data Distribution ----------
 let distMode = 'live';
 const snapshot = REPORT.summary;
-const num = n => n.toLocaleString('en-US');
 const snapPct = (100 * snapshot.live_core_tok_m / snapshot.live_total_tok_m).toFixed(1);
 const budgetPct = (100 * snapshot.target_core_tok_m / snapshot.target_total_tok_m).toFixed(1);
+
 if (REPORT.qa) {
   const {after, reconstruction: rec, upstream: audit, remote_qc: files, pi_snapshot: pilot} = REPORT.qa;
+  document.getElementById('qa-subhead').hidden = false;
   const review = document.getElementById('qa-review');
   review.hidden = false;
   review.innerHTML = `
-    <article class="card-tint">
-      <span class="sec-num">12.25 · NODE038 / DATA REVIEW</span>
+    <article class="card qa-card">
+      <span class="qa-kicker">12.25 · NODE038 / DATA REVIEW</span>
       <h3>隔离后保留 ${num(after.checked)} 条</h3>
       <p>共 ${num(audit.grand_total_tokens)} tokens，含 ${num(audit.totals.pretrain.docs)} 篇 Mid-Train 文档和 ${num(audit.totals.sft.docs)} 条 SFT。隔离 ${num(rec.isolated)} 条，原始 ${num(rec.byte_match)} 条均可逐字节还原。</p>
+      <div class="tbl" style="margin-top:12px"><table style="min-width:0"><thead><tr><th>复核指标</th><th style="text-align:right">数值</th></tr></thead>
+      <tbody>
+        <tr><td>隔离后保留记录</td><td class="num-col">${num(after.checked)}</td></tr>
+        <tr><td>重复 ID</td><td class="num-col">${num(after.duplicate_ids)}</td></tr>
+        <tr><td>规范化重复文本</td><td class="num-col">${num(after.duplicate_texts)}</td></tr>
+        <tr><td>留出规则命中</td><td class="num-col">${num(after.hit_records)}</td></tr>
+      </tbody></table></div>
       <details><summary>查看核验范围</summary>
       <p>全量复查发现 ${after.duplicate_ids} 个重复 ID、${after.duplicate_texts} 条规范化重复文本、${after.hit_records} 条留出规则命中。原验证器另检查 ${num(audit.leakage_audit.checked_docs)} 条。未命中不保证不存在语义泄漏。另有 ${num(audit.totals.sft.bad_sft_anchor)} 条指令不含编号标记 1:，该项是诊断计数。</p>
-      <p>下方各轨道、样本和公开数据长度对比仍采用隔离前快照。保留区为独立复核副本。</p></details>
+      <p>上方各轨道、样本和公开数据长度对比仍采用隔离前快照，保留区为独立复核副本。</p></details>
     </article>
-    <article class="card">
-      <span class="sec-num">A5 · PI CODING AGENT / 离线快照</span>
+    <article class="card qa-card">
+      <span class="qa-kicker">A5 · PI CODING AGENT / 离线快照</span>
       <h3>服务器新增 ${num(files.verified_cases)} 个合成统计案例</h3>
       <p>其中 ${num(files.splits.holdout.cases)} 个留出。Pi 用 Bash 或 Python 复算，基于工具返回写出解释。以下为 ${num(pilot.agent_responses)} 道同题配对结果，独立于主库。</p>
       ${pilot.run ? `<p><b>已停止 · ${esc(pilot.run.stopped)} 北京时间</b><br>两路进程各连续三批收到 HTTP ${pilot.run.status}。已保留 ${num(pilot.agent_responses)} / ${num(pilot.run.target)} 条解释（${(100*pilot.agent_responses/pilot.run.target).toFixed(1)}%），连同原工具调用共 ${num(pilot.paired_rows)} 条候选记录。</p>` : ''}
-      <div class="tbl"><table style="min-width:0"><thead><tr><th>中位数</th><th>脚本</th><th>Pi</th></tr></thead>
-      <tbody>${[['answer','回答 tokens'],['explanation','解释 tokens'],['shared8_pct','共享片段 %'],['masked_shared8_pct','数字掩码后 %']].map(([key,label])=>`<tr><td>${label}</td><td>${pilot.baseline[key].p50}</td><td>${pilot.pi[key].p50}</td></tr>`).join('')}</tbody></table></div>
-      <p class="length-small">长度取全部配对题，重复率取其中 ${num(pilot.pi.shared8_pct.n)} 题，按连续 8 个 token 的共享比例计算。已核对脚本执行与最终标签。解释中的每条陈述和训练收益尚未验证。</p>
+      <div class="tbl" style="margin-top:12px"><table style="min-width:0"><thead><tr><th>中位数</th><th style="text-align:right">脚本</th><th style="text-align:right">Pi</th></tr></thead>
+      <tbody>${[['answer','回答 tokens'],['explanation','解释 tokens'],['shared8_pct','共享片段 %'],['masked_shared8_pct','数字掩码后 %']].map(([key,label])=>`<tr><td>${label}</td><td class="num-col">${pilot.baseline[key].p50}</td><td class="num-col">${pilot.pi[key].p50}</td></tr>`).join('')}</tbody></table></div>
+      <p class="qa-small">长度取全部配对题，重复率取其中 ${num(pilot.pi.shared8_pct.n)} 题，按连续 8 个 token 的共享比例计算。已核对脚本执行与最终标签；解释中的每条陈述和训练收益尚未验证。</p>
     </article>`;
   document.getElementById('snapshot-summary').textContent =
-    `node038 的复核副本保留 ${num(after.checked)} 条，合计 ${audit.grand_total_tokens_m}M tokens。另有 ${num(rec.isolated)} 条已隔离。下列生产快照数字为隔离前统计。工具调用数据单独列出。`;
-} else document.getElementById('snapshot-summary').textContent =
-  `生产快照含 ${num(snapshot.live_pretrain_docs)} 篇 Mid-Train 文档和 ${num(snapshot.live_sft_docs)} 条 SFT 指令。突变与序列生成占生产 token 的 ${snapPct}%，预算占比为 ${budgetPct}%。本批未通过封版审计，不能当作清洗后的训练量。`;
+    `复核副本保留 ${num(after.checked)} 条（${audit.grand_total_tokens_m}M tokens），另有 ${num(rec.isolated)} 条已隔离。以下分轨统计来自隔离前生产快照，工具调用数据单独列出。`;
+} else {
+  document.getElementById('snapshot-summary').textContent =
+    `生产快照含 ${num(snapshot.live_pretrain_docs)} 篇 Mid-Train 文档和 ${num(snapshot.live_sft_docs)} 条 SFT 指令。突变与序列生成占生产 token 的 ${snapPct}%，预算占比为 ${budgetPct}%。本批未通过封版审计，不能当作清洗后的训练量。`;
+}
 document.getElementById('kpi-core').textContent = snapPct + '%';
 document.getElementById('kpi-core-sub').textContent = `M1–M6 · ${snapshot.live_core_tok_m.toFixed(2)}M`;
 document.getElementById('kpi-total').textContent = snapshot.live_total_tok_m.toFixed(2) + 'M';
 document.getElementById('kpi-budget').textContent = snapshot.target_total_tok_m.toFixed(1) + 'M';
 document.getElementById('kpi-gap').textContent = `1B 目标尚余 ${(1000-snapshot.target_total_tok_m).toFixed(1)}M 未分配`;
+
 function renderDistribution(){
   const s = REPORT.summary;
   const isTarget = distMode === 'target';
@@ -705,50 +1319,52 @@ function renderDistribution(){
     : '生产快照 · 主干与辅助占比';
   document.getElementById('dist-bar-meta').textContent = `总计 ${tot.toFixed(2)}M Qwen3 tok · 主干 ${core.toFixed(1)}M (${corePct}%) · 辅助 ${aux.toFixed(1)}M (${auxPct}%)`;
   document.getElementById('stack-group').innerHTML =
-    `<div class="stack-seg" style="width:${corePct}%;background:var(--teal)">主干 ${corePct}%</div>` +
-    `<div class="stack-seg" style="width:${auxPct}%;background:var(--slate)">辅助 ${auxPct}%</div>`;
+    `<div class="stack-seg" style="width:${corePct}%;background:var(--accent)">主干 ${corePct}%</div>` +
+    `<div class="stack-seg" style="width:${auxPct}%;background:var(--stone)">辅助 ${auxPct}%</div>`;
   document.getElementById('legend-group').innerHTML =
-    `<span><i class="legend-dot" style="background:var(--teal)"></i>突变与序列生成主干：<b>${core.toFixed(1)}M tok</b></span>` +
-    `<span><i class="legend-dot" style="background:var(--slate)"></i>辅助数据：<b>${aux.toFixed(1)}M tok</b></span>` +
-    `<span><i class="legend-dot" style="background:var(--rust)"></i>仅统计 Mid-Train 和 SFT</span>`;
+    `<span><i class="legend-dot" style="background:var(--accent)"></i>突变与序列生成主干：<b>${core.toFixed(1)}M tok</b></span>` +
+    `<span><i class="legend-dot" style="background:var(--stone)"></i>辅助数据：<b>${aux.toFixed(1)}M tok</b></span>` +
+    `<span><i class="legend-dot" style="background:#2E2D2A"></i>仅统计 Mid-Train 与 SFT</span>`;
 
   document.getElementById('split-bar-meta').textContent = `Mid-Train ${pre.toFixed(1)}M (${prePct}%) · SFT ${sft.toFixed(1)}M (${sftPct}%)`;
   document.getElementById('stack-split').innerHTML =
-    `<div class="stack-seg" style="width:${prePct}%;background:#2f5e55">Mid-Train 连续语料 · ${pre.toFixed(1)}M</div>` +
-    `<div class="stack-seg" style="width:${sftPct}%;background:var(--amber)"></div>`;
+    `<div class="stack-seg" style="width:${prePct}%;background:#2E2D2A">Mid-Train 连续语料 · ${pre.toFixed(1)}M</div>` +
+    `<div class="stack-seg" style="width:${sftPct}%;background:var(--accent)"></div>`;
 
-  // Per-track horizontal bars
   const tracks = [...s.tracks].sort((a, b) => (isTarget ? b.target_total_tok_m - a.target_total_tok_m : b.total_tok_m - a.total_tok_m));
   const maxV = Math.max(1, ...tracks.map(t => isTarget ? t.target_total_tok_m : t.total_tok_m));
   document.getElementById('track-bars').innerHTML = tracks.map(t => {
     const val = isTarget ? t.target_total_tok_m : t.total_tok_m;
     const share = (100 * val / safeTot).toFixed(1);
     const w = (100 * val / maxV).toFixed(3);
-    const color = t.group === 'core' ? 'var(--teal)' : 'var(--slate)';
+    const color = t.group === 'core' ? 'var(--accent)' : 'var(--stone)';
     const docs = t.pre_docs + t.sft_docs;
     return `<div class="bar-row" data-code="${esc(t.code)}">` +
-      `<div class="bar-lbl"><span class="code-badge ${t.group}">${esc(t.code)}</span><span>${esc(t.label)}</span></div>` +
-      `<div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}">${parseFloat(w)>25 ? share+'% ' : ''}</div></div>` +
-      `<div class="bar-num">${val.toFixed(1)}M<small>${share}% · ${isTarget ? '目标' : docs.toLocaleString()+' docs'}</small></div>` +
+      `<div class="bar-lbl"><span class="code-badge ${t.group}">${esc(t.code)}</span><span title="${esc(t.label)}">${esc(t.label)}</span></div>` +
+      `<div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}">${parseFloat(w)>24 ? share+'%' : ''}</div></div>` +
+      `<div class="bar-num">${val.toFixed(1)}M<small>${share}% · ${isTarget ? '目标' : num(docs)+' docs'}</small></div>` +
     `</div>`;
   }).join('');
 
-  // Inventory table
-  document.getElementById('track-tbody').innerHTML = s.tracks.map(t => {
+  // Inventory table: Core (M1–M6) FIRST, then Auxiliary (A1–A4)
+  const ordered = [...s.tracks].sort((a, b) =>
+    a.group !== b.group ? (a.group === 'core' ? -1 : 1) : a.code.localeCompare(b.code)
+  );
+  document.getElementById('track-tbody').innerHTML = ordered.map(t => {
     const cls = t.group === 'core' ? 'core-row' : 'aux-row';
     const role = t.group === 'core'
-      ? '<span class="tag tag-teal">主干 Core</span>'
-      : '<span class="tag tag-slate">辅助 Aux</span>';
+      ? '<span class="tag tag-accent">主干 Core</span>'
+      : '<span class="tag tag-stone">辅助 Aux</span>';
     const stTag = t.done
-      ? '<span class="tag tag-teal">有完成标记</span>'
-      : (t.pre_docs + t.sft_docs > 0 ? '<span class="tag tag-amber">部分记录</span>' : '<span class="tag tag-slate">未收录</span>');
+      ? '<span class="tag tag-sage">有完成标记</span>'
+      : (t.pre_docs + t.sft_docs > 0 ? '<span class="tag tag-stone">部分记录</span>' : '<span class="tag tag-stone">未收录</span>');
     return `<tr class="${cls}">` +
-      `<td><span class="code-badge ${t.group}">${esc(t.code)}</span> <b>${esc(t.label)}</b></td>` +
+      `<td style="white-space:nowrap"><span class="code-badge ${t.group}">${esc(t.code)}</span> <b style="color:var(--ink);font-weight:500">${esc(t.label)}</b></td>` +
       `<td>${role}</td>` +
-      `<td>${esc(t.sources)}</td>` +
-      `<td>${esc(t.target_desc)}</td>` +
-      `<td style="text-align:right"><b>${t.target_total_tok_m.toFixed(1)}</b><br><span style="color:var(--muted);font-size:11px">P ${t.target_pre_tok_m.toFixed(1)} / S ${t.target_sft_tok_m.toFixed(1)}</span></td>` +
-      `<td style="text-align:right">${t.total_tok_m.toFixed(1)}<br><span style="color:var(--muted);font-size:11px">P ${num(t.pre_docs)} 篇<br>S ${num(t.sft_docs)} 条</span></td>` +
+      `<td style="color:var(--body)">${esc(t.sources)}</td>` +
+      `<td style="color:var(--body)">${esc(t.target_desc)}</td>` +
+      `<td class="num-col"><b style="color:var(--ink);font-weight:500">${t.target_total_tok_m.toFixed(1)}</b><br><span style="color:var(--muted);font-size:12px">P ${t.target_pre_tok_m.toFixed(1)} / S ${t.target_sft_tok_m.toFixed(1)}</span></td>` +
+      `<td class="num-col">${t.total_tok_m.toFixed(1)}<br><span style="color:var(--muted);font-size:12px">P ${num(t.pre_docs)}<br>S ${num(t.sft_docs)}</span></td>` +
       `<td>${stTag}</td>` +
     `</tr>`;
   }).join('');
@@ -768,7 +1384,7 @@ if (REPORT.pi_examples?.length && REPORT.qa) {
   document.getElementById('pi-samples').hidden = false;
   let idx = -1;
   const showPiExample = () => {
-    idx = (idx + 1 + Math.floor(Math.random() * Math.max(1, cases.length-1))) % cases.length;
+    idx = (idx + 1 + Math.floor(Math.random() * Math.max(1, cases.length - 1))) % cases.length;
     const r = cases[idx];
     document.getElementById('pi-origin').textContent = [r.engine, r.receipt, r.id].join(' · ');
     document.getElementById('pi-question').textContent = r.prompt;
@@ -778,48 +1394,125 @@ if (REPORT.pi_examples?.length && REPORT.qa) {
   document.getElementById('pi-next').onclick = showPiExample;
   showPiExample();
 }
+
 const missing = snapshot.tracks.filter(t => !(t.pre_docs + t.sft_docs));
 const missingBudget = missing.reduce((n,t) => n + t.target_total_tok_m, 0);
 const notes = [
   ['统计覆盖', `${snapshot.tracks.length - missing.length} / ${snapshot.tracks.length} 条轨道有生产记录。完成标记仅表示该轨道已写出，不能证明达到预算。`],
   ['预算与产量', missing.length ? `${missing.map(t=>t.code).join('、')} 在快照中尚无文档，合计预算 ${missingBudget.toFixed(1)}M。零值只反映本次导出。` : '所有轨道均有生产记录，最终规模以全量审计为准。'],
   ['文档口径', 'P 为 Mid-Train 文档，S 为 SFT 指令。同一来源可产生多个文本视角，文档数不能视为独立样本数。'],
-  ['样本口径', '浏览器仍展示 23:07 导出的生产和烟雾测试示例，按来源分开。分布和长度使用较晚的生产审计。']
+  ['样本口径', '浏览器展示 23:07 导出的生产和烟雾测试示例，按来源分开。分布和长度使用较晚的生产审计。']
 ];
 document.getElementById('rebalance-notes').innerHTML = notes.map(([title,body]) =>
-  `<div class="note-card"><b>${esc(title)}</b><p>${esc(body)}</p></div>`
+  `<div class="note-item"><b>${esc(title)}</b><p>${esc(body)}</p></div>`
 ).join('');
+
 const fw = snapshot.firewall;
-if(snapshot.audit){
-document.getElementById('firewall-desc').textContent =
-  `配置记录包含 ${num(fw.target_seqs_indexed)} 条留出序列与 ${num(fw.holdout_binders_indexed)} 条抗体记录，时间截点为 ${fw.temporal_cutoff}。检查的 ${num(snapshot.audit.checked)} 条中有 ${snapshot.audit.leakage_hits} 次规则命中，仍需甄别。重复 ID 共 ${snapshot.audit.duplicate_ids} 次，均来自 A1 SFT，其中 156 次与同 ID 首条文本相同。`;
-}else{
-  document.getElementById('firewall-desc').textContent='当前导出未附审计结果。';
-  document.getElementById('firewall-desc').previousElementSibling.textContent='生产审计待核实';
+if (snapshot.audit){
+  document.getElementById('firewall-desc').textContent =
+    `配置记录包含 ${num(fw.target_seqs_indexed)} 条留出序列与 ${num(fw.holdout_binders_indexed)} 条抗体记录，时间截点为 ${fw.temporal_cutoff}。检查的 ${num(snapshot.audit.checked)} 条中有 ${snapshot.audit.leakage_hits} 次规则命中，仍需甄别。重复 ID 共 ${snapshot.audit.duplicate_ids} 次，均来自 A1 SFT，其中 156 次与同 ID 首条文本相同。`;
+} else {
+  document.getElementById('firewall-desc').textContent = '当前导出未附审计结果。';
+  document.getElementById('firewall-desc').previousElementSibling.textContent = '生产审计待核实';
 }
 renderDistribution();
 
-// ---------- Section 2: Random Real Sample Explorer ----------
+// ---------- Utilities ----------
+function shuffleArr(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ---------- Section 02: Response Length Comparison ----------
+function drawComparison(comparison){
+  const groups = comparison.groups;
+  const labels = {
+    M2:'M2 · ΔipTM', M3:'M3 · 机理说明', M6:'M6 · 序列编辑',
+    A5_call:'A5 · 脚本调用', A5_interpret:'A5 · 输出解读',
+    score_checks:'ΔipTM · 数值复核', gsm:'GSM8K', mbpp:'MBPP',
+    math:'OpenR1 数学', code:'Codeforces-CoTs',
+    M1:'M1 · 晶体', M5:'M5 · 轨迹', A1:'A1 · 知识', A2:'A2 · 结构'
+  };
+  const entries = Object.entries(labels).filter(([k]) => groups[k]);
+  document.querySelectorAll('#lengths,[data-length-link]').forEach(el => el.hidden = false);
+  const axis = n => Math.max(0, Math.min(100, 100 * (Math.log2(Math.max(n, 1)) - 3) / 13));
+  const draw = field => {
+    const name = document.querySelector('[data-length="'+field+'"]').textContent;
+    document.getElementById('length-caption').textContent = name + '长度 · Qwen3-8B tokens';
+    document.getElementById('length-bars').innerHTML = entries.slice(0, 10).map(([key, title]) => {
+      const values = groups[key][field];
+      const shade = groups[key].repo ? 'var(--stone)' : 'var(--accent)';
+      if (!values) return `<div class="length-row"><span class="length-row__lbl">${esc(title)}</span><span style="font-size:13px;color:var(--muted)">无单独标记</span><span></span></div>`;
+      const {p10, p50, p90, n} = values;
+      return `<div class="length-row"><span class="length-row__lbl">${esc(title)}</span>` +
+        `<div class="length-axis" title="n = ${num(n)} · P10–P90 = ${num(p10)}–${num(p90)}">` +
+        `<i style="left:${axis(p10)}%;width:${axis(p90)-axis(p10)}%;background:${shade}"></i>` +
+        `<b style="left:${axis(p50)}%;background:${shade}"></b></div>` +
+        `<div class="bar-num">${num(p50)}<small>${num(p10)} – ${num(p90)}</small></div></div>`;
+    }).join('');
+  };
+  document.querySelectorAll('[data-length]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-length]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    draw(btn.dataset.length);
+  }));
+  draw('answer');
+  document.getElementById('length-rows').innerHTML = entries.map(([k, label]) => {
+    const r = groups[k];
+    return `<tr><td><b style="color:var(--ink);font-weight:500">${esc(label)}</b></td>` +
+      [num(r.n), num(r.prompt.p50), num(r.answer.p50), num(r.answer.p90),
+       r.explanation ? num(r.explanation.p50) : '—',
+       (100 * r.total.gt4096 / r.n).toFixed(1) + '%',
+       r.shared8_pct.p50.toFixed(1) + '%']
+      .map(v => `<td class="num-col">${v}</td>`).join('') + '</tr>';
+  }).join('');
+
+  if (REPORT.extra){
+    const {splits, examples, retained_pairs} = REPORT.extra;
+    document.getElementById('score-extra').hidden = false;
+    document.getElementById('score-info').textContent =
+      `从现有案例中按数值去重，保留 ${num(retained_pairs)} 组匿名分数，组成 ${num(splits.pretrain.docs)} 篇 Mid-Train 和 ${num(splits.sft.docs)} 条 SFT。仅用于差值、舍入和汇总复核，未增加独立突变对，未计入生产总量。`;
+    const items = Object.values(examples);
+    let i = Math.max(0, Object.keys(examples).indexOf('rounding'));
+    const render = () => {
+      document.getElementById('check-content').textContent = items[i].replace(/<\/?(?:rationale|answer)>/g, '');
+    };
+    document.getElementById('next-check').addEventListener('click', () => {
+      i = (i + 1) % items.length;
+      render();
+    });
+    render();
+  }
+}
+if (REPORT.comparison) drawComparison(REPORT.comparison);
+
+// ---------- Section 03: Real Sample Explorer ----------
 let filterGrp = 'all', filterSplit = 'all', filterTrack = 'all';
 let filteredSamples = [], shuffleQueue = [], queuePos = 0, isExpanded = false;
 
-const origins = {production:'生产分片',smoke:'烟雾测试',unverified:'来源待核实'};
+const origins = {production:'生产分片', smoke:'烟雾测试', unverified:'来源待核实'};
 const countOrigin = key => REPORT.samples.filter(s => s.origin === key).length;
 const originKeys = Object.keys(origins).filter(k => countOrigin(k));
 let filterOrigin = originKeys[0];
 const excerpt = s => s.text.includes('[truncated for report display');
+
 document.getElementById('sample-summary').textContent =
   originKeys.map(k => `${origins[k]} ${countOrigin(k)} 条`).join('，') +
-  `。其中 ${REPORT.samples.filter(excerpt).length} 条为节选。随机按钮在当前筛选内不放回抽取。只有生产分片计入上方统计。`;
+  `，其中 ${REPORT.samples.filter(excerpt).length} 条为节选。随机按钮在当前筛选内不放回抽取，只有生产分片计入上方统计。`;
+
 const originBox = document.getElementById('origin-filters');
-originBox.innerHTML = originKeys.map(k =>
-  `<button type="button" class="pill-btn teal ${k===filterOrigin?'active':''}" data-origin="${k}">${origins[k]} (${countOrigin(k)})</button>`
-).join('');
+originBox.innerHTML = `<div class="seg" role="group" aria-label="样本来源">` + originKeys.map(k =>
+  `<button type="button" class="pill-btn accent ${k===filterOrigin?'active':''}" data-origin="${k}">${origins[k]} (${countOrigin(k)})</button>`
+).join('') + `</div>`;
 originBox.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
   filterOrigin = btn.dataset.origin;
   filterTrack = filterGrp = filterSplit = 'all';
-  originBox.querySelectorAll('button').forEach(b => b.classList.toggle('active',b===btn));
-  document.querySelectorAll('[data-grp],[data-split]').forEach(b => b.classList.toggle('active',(b.dataset.grp || b.dataset.split)==='all'));
+  originBox.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('[data-grp],[data-split]').forEach(b => b.classList.toggle('active', (b.dataset.grp || b.dataset.split) === 'all'));
   buildTrackFilterPills();
   rebuildQueue(true);
 }));
@@ -831,116 +1524,27 @@ function matchesFilters(s){
 
 function buildTrackFilterPills(){
   const pool = REPORT.samples.filter(matchesFilters);
-  const order = REPORT.summary.tracks.filter(t => pool.some(s => s.code===t.code)).sort((a,b) => a.code.localeCompare(b.code));
-  if (!order.some(t => t.code===filterTrack)) filterTrack = 'all';
+  const order = REPORT.summary.tracks
+    .filter(t => pool.some(s => s.code === t.code))
+    .sort((a, b) => a.group !== b.group ? (a.group === 'core' ? -1 : 1) : a.code.localeCompare(b.code));
+  if (!order.some(t => t.code === filterTrack)) filterTrack = 'all';
   const el = document.getElementById('track-filters');
-  el.innerHTML = `<button type="button" class="pill-btn ${filterTrack==='all'?'active':''}" data-tr="all">全部 (${pool.length})</button>` +
+  el.innerHTML = `<button type="button" class="pill-btn pill-btn--quiet ${filterTrack==='all'?'active':''}" data-tr="all">全部 (${pool.length})</button>` +
     order.map(t => {
       const cnt = pool.filter(s => s.code === t.code).length;
-      return `<button type="button" class="pill-btn ${t.group==='core'?'teal':''} ${filterTrack===t.code?'active':''}" data-tr="${esc(t.code)}">${esc(t.code)} · ${esc(t.label)} (${cnt})</button>`;
+      return `<button type="button" class="pill-btn pill-btn--quiet ${t.group==='core'?'accent':''} ${filterTrack===t.code?'active':''}" data-tr="${esc(t.code)}">${esc(t.code)} · ${esc(t.label)} (${cnt})</button>`;
     }).join('');
   el.querySelectorAll('[data-tr]').forEach(btn => {
     btn.addEventListener('click', () => {
       filterTrack = btn.dataset.tr;
-      document.querySelectorAll('[data-grp]').forEach(b => b.classList.toggle('active', b.dataset.grp === filterGrp));
       buildTrackFilterPills();
       rebuildQueue(true);
     });
   });
 }
 
-function shuffleArr(arr){
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function drawComparison(comparison){
-  const groups=comparison.groups;
-  const labels={M2:'M2 · ΔipTM', M3:'M3 · 机理说明', M6:'M6 · 序列编辑', A5_call:'A5 · 脚本调用',A5_interpret:'A5 · 输出解读',score_checks:'ΔipTM · 数值复核',gsm:'GSM8K',mbpp:'MBPP',math:'OpenR1 数学',code:'Codeforces-CoTs',M1:'M1 · 晶体',M5:'M5 · 轨迹',A1:'A1 · 知识',A2:'A2 · 结构'};
-  const entries=Object.entries(labels).filter(([k])=>groups[k]);
-  document.querySelectorAll('#lengths,[data-length-link]').forEach(el=>el.hidden=false);
-  const axis=n=>Math.max(0,Math.min(100,100*(Math.log2(Math.max(n,1))-3)/13));
-  const draw=field=>{
-    const name=document.querySelector('[data-length="'+field+'"]').textContent;
-    document.getElementById('length-caption').textContent=name+'长度 · Qwen3-8B tokens';
-    document.getElementById('length-bars').innerHTML=entries.slice(0,10).map(([key,title])=>{
-      const values=groups[key][field],shade=groups[key].repo?'var(--slate)':'var(--teal)';
-      if(!values)return '<div class="bar-row"><b>'+title+'</b><span>无单独标记</span><span></span></div>';
-      const {p10,p50,p90,n}=values;
-      return `<div class="bar-row"><b>${title}</b><div class="length-axis" title="n = ${num(n)} · P10–P90 = ${num(p10)}–${num(p90)}"><i style="left:${axis(p10)}%;width:${axis(p90)-axis(p10)}%;background:${shade}"></i><b style="left:${axis(p50)}%;background:${shade}"></b></div><div class="bar-num">${num(p50)}<small>${num(p10)} – ${num(p90)}</small></div></div>`;
-    }).join('');
-  };
-  document.querySelectorAll('[data-length]').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('[data-length]').forEach(b=>b.classList.toggle('active',b===btn));
-    draw(btn.dataset.length);
-  }));
-  draw('answer');
-  document.getElementById('length-rows').innerHTML=entries.map(([k,label])=>{
-    const r=groups[k];
-    return '<tr><td><b>'+label+'</b></td>'+[num(r.n),num(r.prompt.p50),num(r.answer.p50),num(r.answer.p90),r.explanation?num(r.explanation.p50):'—',(100*r.total.gt4096/r.n).toFixed(1)+'%',r.shared8_pct.p50.toFixed(1)+'%'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
-  }).join('');
-  if(REPORT.extra){
-    const {splits,examples,retained_pairs}=REPORT.extra;
-    document.getElementById('score-extra').hidden=false;
-    document.getElementById('score-info').textContent=`从现有案例中按数值去重，保留 ${num(retained_pairs)} 组匿名分数，组成 ${num(splits.pretrain.docs)} 篇 Mid-Train 和 ${num(splits.sft.docs)} 条 SFT。只用于差值、舍入和汇总复核，未增加独立突变对，未计入生产总量。`;
-    const items=Object.values(examples);
-    let i=Object.keys(examples).indexOf('rounding');
-    const render=()=>{document.getElementById('check-content').textContent=items[i].replace(/<\/?(?:rationale|answer)>/g,'');};
-    document.getElementById('next-check').addEventListener('click',()=>{i=(i+1)%items.length;render();});
-    render();
-  }
-}
-if(REPORT.comparison) drawComparison(REPORT.comparison);
-
-function renderQC({report, audit}){
-  const {pretrain, sft, holdout} = audit.splits;
-  const set = (key,value) => { document.getElementById('qc-'+key).textContent = value; };
-  document.querySelectorAll('[data-qc-link],#qc').forEach(el => el.hidden=false);
-  set('summary',`本地新增 ${num(report.cases)} 个合成 FASTA 统计任务，覆盖 ${Object.keys(report.metrics).length} 项指标和 ${num(report.unique_programs)} 份不同的脚本。每个输入都经过执行与独立复算。此批单独存放，未计入上方 node038 快照。`);
-  set('counts',`按输入统计，Python 和 Bash 分别有 ${num(report.engines.python)} 和 ${num(report.engines.bash)} 例。共 ${num(report.outcomes.correct)} 例纠正了题目给出的错误统计，${num(report.outcomes.agree)} 例确认原统计正确。以上含留出集。卡片中的训练用量按 Qwen3-8B 对 text 字段全量分词，包含指令与上下文。`);
-  set('hash','qc_report.json · SHA-256 '+audit.report_sha256);
-  const cards = [
-    [num(pretrain.docs),'Mid-Train 文档',num(pretrain.tokens)+' tokens'],
-    [num(sft.docs),'SFT 记录',num(sft.cases)+' 组双步骤样本'],
-    [(audit.training_tokens/1e6).toFixed(2)+'M','可用训练 tokens',num(audit.training_docs)+' 条记录，已排除留出集'],
-    [num(holdout.cases),'留出测试题',num(holdout.docs)+' 条记录，单独存放']
-  ];
-  document.getElementById('qc-numbers').innerHTML = cards.map(([value,title,sub])=>
-    `<div class="kpi"><div class="val teal">${value}</div><div class="lbl">${title}<br>${sub}</div></div>`
-  ).join('');
-  let deck=[], selected='all', index=0, last='';
-  function reset(first=false){
-    deck=shuffleArr(report.examples.filter(x=>selected==='all'||x.engine===selected));
-    if(first) deck.sort((x,y)=>Number(y.language==='zh'&&y.outcome==='correct'&&y.engine==='python')-Number(x.language==='zh'&&x.outcome==='correct'&&x.engine==='python'));
-    if(deck.length>1&&deck[0].id===last) [deck[0],deck[1]]=[deck[1],deck[0]];
-    index=0;
-  }
-  function display(){
-    if(index===deck.length) reset();
-    const x=deck[index++]; last=x.id;
-    set('case',`${x.engine==='bash'?'Bash':'Python'} · ${x.split==='pretrain'?'Mid-Train':'SFT'} · ${{agree:'核对',correct:'纠错',summary:'汇总'}[x.outcome]} · ${x.id.slice(0,8)}`);
-    set('position',`示例 ${index} / ${deck.length}`);
-    const cut=x.prompt.indexOf('\n>');
-    set('question',x.prompt.slice(0,cut));
-    set('input',x.prompt.slice(cut+1).trimEnd());
-    for(const [k,v] of Object.entries({method:x.method,code:x.code,command:x.invocation,output:x.stdout,check:x.check,answer:x.answer})) set(k,v);
-  }
-  document.querySelectorAll('[data-engine]').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('[data-engine]').forEach(b=>b.classList.toggle('active',b===btn));
-    selected=btn.dataset.engine;reset();display();
-  }));
-  document.getElementById('qc-next').addEventListener('click',display);
-  reset(true);display();
-}
-if(REPORT.qc) renderQC(REPORT.qc);
-
 function highlightSample(text){
   let h = esc(text);
-  // Highlight XML / section markers cleanly
   h = h.replace(/&lt;mutations&gt;(.*?)&lt;\/mutations&gt;/gs, (_, m) => `<span class="hl-tag">&lt;mutations&gt;</span><span class="hl-mut">${m}</span><span class="hl-tag">&lt;/mutations&gt;</span>`);
   h = h.replace(/&lt;(\/?(?:think|answer|sequence|segment))&gt;/g, `<span class="hl-seqtag">&lt;$1&gt;</span>`);
   h = h.replace(/(\[(?:Diagnosis|Mechanism|Fix|Expected effect)\])/g, `<span class="hl-sec">$1</span>`);
@@ -964,23 +1568,23 @@ function renderCurrentSample(){
   const s = shuffleQueue[queuePos];
   document.getElementById('s-id').textContent = s.id;
   document.getElementById('s-track').textContent = `${s.code} · ${s.track_label}`;
-  document.getElementById('s-track').className = 'tag ' + (s.group === 'core' ? 'tag-teal' : 'tag-slate');
+  document.getElementById('s-track').className = 'tag ' + (s.group === 'core' ? 'tag-accent' : 'tag-stone');
   document.getElementById('s-view').textContent = s.view;
   document.getElementById('s-split').textContent = s.split === 'sft' ? 'SFT 轻锚点指令' : 'Mid-Train 连续语料';
   const vEl = document.getElementById('s-verdict');
   if (s.verdict){
     vEl.style.display = 'inline-flex';
     vEl.textContent = s.verdict;
-    vEl.className = 'tag ' + (s.verdict === 'improved' ? 'tag-teal' : (s.verdict === 'degraded' ? 'tag-rust' : 'tag-amber'));
+    vEl.className = 'tag ' + (s.verdict === 'improved' ? 'tag-sage' : (s.verdict === 'degraded' ? 'tag-accent' : 'tag-stone'));
   } else {
     vEl.style.display = 'none';
   }
   document.getElementById('s-counter').textContent = `${queuePos + 1} / ${n}`;
   document.getElementById('s-meta').innerHTML =
-    `<span class="tag ${s.origin==='production'?'tag-teal':'tag-amber'}">${origins[s.origin]} · ${excerpt(s)?'节选':'完整文本'}</span>` +
+    `<span class="tag ${s.origin==='production'?'tag-sage':'tag-stone'}">${origins[s.origin]} · ${excerpt(s)?'节选':'完整文本'}</span>` +
     `<span>来源：<b>${esc(s.source)}</b></span>` +
-    `<span>原记录字符数：<b>${s.n_chars.toLocaleString()}</b></span>` +
-    `<span>估算 Qwen3 Tokens：<b>~${(s.est_tokens || 0).toLocaleString()}</b></span>` +
+    `<span>原记录字符数：<b>${num(s.n_chars)}</b></span>` +
+    `<span>估算 Qwen3 Tokens：<b>~${num(s.est_tokens || 0)}</b></span>` +
     `<span>分组：<b>${s.group === 'core' ? '突变与序列生成主干' : '辅助底座'}</b></span>`;
   const body = document.getElementById('s-body');
   body.innerHTML = highlightSample(s.text);
@@ -1019,7 +1623,7 @@ document.getElementById('btn-random-sample').addEventListener('click', () => {
   if (queuePos === 0){
     const last = shuffleQueue.at(-1);
     shuffleQueue = shuffleArr(filteredSamples);
-    if (shuffleQueue[0]===last) [shuffleQueue[0],shuffleQueue[1]]=[shuffleQueue[1],shuffleQueue[0]];
+    if (shuffleQueue[0] === last) [shuffleQueue[0], shuffleQueue[1]] = [shuffleQueue[1], shuffleQueue[0]];
   }
   renderCurrentSample();
 });
@@ -1043,13 +1647,14 @@ document.getElementById('btn-copy-sample').addEventListener('click', async e => 
   const btn = e.currentTarget;
   try {
     await navigator.clipboard.writeText(shuffleQueue[queuePos].text);
-    btn.textContent = '已复制';
+    btn.textContent = '已复制 ✓';
   } catch {
     const range = document.createRange();
     range.selectNodeContents(document.getElementById('s-body'));
     const selection = window.getSelection();
-    selection.removeAllRanges(); selection.addRange(range);
-    btn.textContent = '已选中，请手动复制';
+    selection.removeAllRanges();
+    selection.addRange(range);
+    btn.textContent = '已选中文本';
   }
   setTimeout(() => { btn.textContent = '复制所示文本'; }, 1800);
 });
@@ -1057,56 +1662,116 @@ document.getElementById('btn-copy-sample').addEventListener('click', async e => 
 buildTrackFilterPills();
 rebuildQueue(true);
 
-// ---------- Section 3: Validation Baselines & Gates ----------
+// ---------- Section 04: A5 / Local Tool Use ----------
+function renderQC({report, audit}){
+  const {pretrain, sft, holdout} = audit.splits;
+  const set = (key, value) => { document.getElementById('qc-' + key).textContent = value; };
+  document.querySelectorAll('[data-qc-link],#qc').forEach(el => el.hidden = false);
+  set('summary', `本地新增 ${num(report.cases)} 个合成 FASTA 统计任务，覆盖 ${Object.keys(report.metrics).length} 项指标和 ${num(report.unique_programs)} 份不同脚本。每个输入均经过执行与独立复算，此批单独存放，未计入上方生产快照。`);
+  set('counts', `按输入统计，Python 和 Bash 分别为 ${num(report.engines.python)} 与 ${num(report.engines.bash)} 例。共 ${num(report.outcomes.correct)} 例纠正了题目给出的错误统计，${num(report.outcomes.agree)} 例确认原统计正确（以上含留出集）。训练用量按 Qwen3-8B 对 text 字段全量分词，包含指令与上下文。`);
+  set('hash', 'qc_report.json · SHA-256 ' + audit.report_sha256);
+  const cards = [
+    [num(pretrain.docs), 'Mid-Train 文档', num(pretrain.tokens) + ' tokens'],
+    [num(sft.docs), 'SFT 记录', num(sft.cases) + ' 组双步骤样本'],
+    [(audit.training_tokens / 1e6).toFixed(2) + 'M', '可用训练 tokens', num(audit.training_docs) + ' 条记录，已排除留出集'],
+    [num(holdout.cases), '留出测试题', num(holdout.docs) + ' 条记录，单独存放']
+  ];
+  document.getElementById('qc-numbers').innerHTML = cards.map(([value, title, sub]) =>
+    `<div><div class="val">${value}</div><div class="lbl">${title}<br>${sub}</div></div>`
+  ).join('');
+
+  let deck = [], selected = 'all', index = 0, last = '';
+  function reset(first = false){
+    deck = shuffleArr(report.examples.filter(x => selected === 'all' || x.engine === selected));
+    if (first) deck.sort((x, y) => Number(y.language === 'zh' && y.outcome === 'correct' && y.engine === 'python') - Number(x.language === 'zh' && x.outcome === 'correct' && x.engine === 'python'));
+    if (deck.length > 1 && deck[0].id === last) [deck[0], deck[1]] = [deck[1], deck[0]];
+    index = 0;
+  }
+  function display(){
+    if (index === deck.length) reset();
+    const x = deck[index++];
+    last = x.id;
+    set('case', `${x.engine === 'bash' ? 'Bash' : 'Python'} · ${x.split === 'pretrain' ? 'Mid-Train' : 'SFT'} · ${{agree:'核对', correct:'纠错', summary:'汇总'}[x.outcome]} · ${x.id.slice(0, 8)}`);
+    set('position', `示例 ${index} / ${deck.length}`);
+    const cut = x.prompt.indexOf('\n>');
+    set('question', x.prompt.slice(0, cut));
+    set('input', x.prompt.slice(cut + 1).trimEnd());
+    for (const [k, v] of Object.entries({method:x.method, code:x.code, command:x.invocation, output:x.stdout, check:x.check, answer:x.answer})) set(k, v);
+  }
+  document.querySelectorAll('[data-engine]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-engine]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selected = btn.dataset.engine;
+    reset();
+    display();
+  }));
+  document.getElementById('qc-next').addEventListener('click', display);
+  reset(true);
+  display();
+}
+if (REPORT.qc) renderQC(REPORT.qc);
+
+// ---------- Section 05: Validation Baselines & Gates ----------
 function renderValidation(){
   const rows = REPORT.miptm_rows;
   document.getElementById('miptm-tbody').innerHTML = rows.map(r => {
     const pend = r.status === 'pending';
-    const st = pend ? '<span class="tag tag-amber">待训练回填</span>' : '<span class="tag tag-teal">实测基线</span>';
+    const st = pend ? '<span class="tag tag-stone">待训练回填</span>' : '<span class="tag tag-sage">实测基线</span>';
     return `<tr class="${pend ? 'pending-row' : ''}">` +
-      `<td><b>${esc(r.name)}</b></td>` +
+      `<td><b style="color:${pend ? 'var(--body)' : 'var(--ink)'};font-weight:500">${esc(r.name)}</b></td>` +
       `<td>${st}</td>` +
-      `<td style="text-align:right">${pend ? '—' : r.covered+'/40'}</td>` +
-      `<td style="text-align:right">${fmtPct(r.valid_at_1)}</td>` +
-      `<td style="text-align:right">${r.pos_rate==null ? (pend ? '待回填' : '—') : (r.pos_rate*100).toFixed(1)+'%'}</td>` +
-      `<td style="text-align:right">${r.mean_d_iptm==null ? (pend ? '待回填' : '—') : fmtNum(r.mean_d_iptm, 4, true)}</td>` +
-      `<td style="text-align:right"><b>${r.ubest_d_iptm==null ? (pend ? '待回填' : '—') : fmtNum(r.ubest_d_iptm, 4, true)}</b></td>` +
-      `<td style="text-align:right">${r.mean_d_buns==null ? (pend ? '待回填' : '—') : fmtNum(r.mean_d_buns, 3, true)}</td>` +
+      `<td class="num-col">${pend ? '—' : r.covered+'/40'}</td>` +
+      `<td class="num-col">${fmtPct(r.valid_at_1)}</td>` +
+      `<td class="num-col">${r.pos_rate==null ? (pend ? '待回填' : '—') : (r.pos_rate*100).toFixed(1)+'%'}</td>` +
+      `<td class="num-col">${r.mean_d_iptm==null ? (pend ? '待回填' : '—') : fmtNum(r.mean_d_iptm, 4, true)}</td>` +
+      `<td class="num-col"><b style="font-weight:600;color:${pend ? 'var(--muted)' : 'var(--ink)'}">${r.ubest_d_iptm==null ? (pend ? '待回填' : '—') : fmtNum(r.ubest_d_iptm, 4, true)}</b></td>` +
+      `<td class="num-col">${r.mean_d_buns==null ? (pend ? '待回填' : '—') : fmtNum(r.mean_d_buns, 3, true)}</td>` +
       `<td>${esc(r.note)}</td>` +
     `</tr>`;
   }).join('');
 
-  // Interactive SVG bar chart for uBest ΔipTM (measured anchors + target gate dashed line)
-  const W = 820, H = 250, pad = {l:58, r:24, t:22, b:62};
+  const W = 820, H = 264, pad = {l:58, r:24, t:26, b:64};
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const shortLabels = {
+    random_valid_mut:'Random Valid',
+    base_qwen3_8b_1shot:'Base Qwen3-8B',
+    exp_a_l2_only:'Exp A · L2-only',
+    exp_b_joint_sft:'Exp B · Joint',
+    v4_large_s2a:'v4-S2a',
+  };
   const chartItems = [
-    ...rows.filter(r => r.status === 'measured').map(r => ({label: r.name.replace(' (Legacy Scale Anchor)','').replace(' (1-shot)',''), v: r.ubest_d_iptm ?? 0, c: r.key==='v4_large_s2a' ? '#b84a2e' : (r.key==='random_valid_mut' ? '#9e9a91' : '#6c9a90'), tip: `${r.name}<br>valid@1: ${fmtPct(r.valid_at_1)}<br>uBest ΔipTM: ${fmtNum(r.ubest_d_iptm,4,true)}`})),
-    {label:'Mid-Train 门槛', v:0.045, c:'#1f6e5f', dashed:true, tip:'mut1b_v1 Mid-Train 目标验收线<br>uBest ΔipTM ≥ +0.0450'},
-    {label:'Mid+SFT 门槛', v:0.070, c:'#1f6e5f', dashed:true, tip:'mut1b_v1 Mid-Train + SFT 目标验收线<br>uBest ΔipTM ≥ +0.0700'},
+    ...rows.filter(r => r.status === 'measured').map(r => ({
+      label: shortLabels[r.key] || r.name,
+      v: r.ubest_d_iptm ?? 0,
+      c: r.key === 'v4_large_s2a' ? '#C6613F' : (r.key === 'random_valid_mut' ? '#A8A49A' : '#5E6B68'),
+      tip: `${r.name}<br>valid@1: ${fmtPct(r.valid_at_1)}<br>uBest ΔipTM: ${fmtNum(r.ubest_d_iptm, 4, true)}`
+    })),
+    {label:'Mid-Train 门槛', v:0.045, c:'#C6613F', dashed:true, tip:'mut1b_v1 Mid-Train 拟议验收线<br>uBest ΔipTM ≥ +0.0450'},
+    {label:'Mid+SFT 门槛', v:0.070, c:'#C6613F', dashed:true, tip:'mut1b_v1 Mid-Train + SFT 拟议验收线<br>uBest ΔipTM ≥ +0.0700'},
   ];
-  const minV = -0.04, maxV = 0.08;
+  const minV = -0.04, maxV = 0.082;
   const sy = v => pad.t + ph * (maxV - v) / (maxV - minV);
   const y0 = sy(0);
   const bw = pw / chartItems.length;
-  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mutation-ipTM Bench v1 uBest ΔipTM 对比图">`;
   [-0.03, 0, 0.03, 0.06].forEach(g => {
     const yy = sy(g).toFixed(1);
-    svg += `<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="${g===0?'#1a1917':'#e4e1da'}" stroke-width="${g===0?1.2:1}"/>`;
-    svg += `<text x="${pad.l-8}" y="${parseFloat(yy)+4}" text-anchor="end" font-size="11" fill="#5e5b54">${g>0?'+'+g.toFixed(2):g.toFixed(2)}</text>`;
+    svg += `<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="${g===0 ? '#141413' : '#E5E2D9'}" stroke-width="${g===0 ? 1.2 : 1}"/>`;
+    svg += `<text x="${pad.l-10}" y="${parseFloat(yy)+4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#6B6A64">${g>0 ? '+'+g.toFixed(2) : g.toFixed(2)}</text>`;
   });
   chartItems.forEach((it, idx) => {
-    const x = pad.l + idx * bw + bw * 0.2;
-    const w = bw * 0.6;
+    const x = pad.l + idx * bw + bw * 0.22;
+    const w = bw * 0.56;
     const y = Math.min(y0, sy(it.v));
     const h = Math.max(2, Math.abs(sy(it.v) - y0));
     svg += `<g class="miptm-b" data-tip="${esc(it.tip)}" style="cursor:pointer">`;
     if (it.dashed){
-      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="#e7f3ef" stroke="#1f6e5f" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="#F6E9E3" stroke="#C6613F" stroke-width="1.6" stroke-dasharray="5 3"/>`;
     } else {
-      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${it.c}"/>`;
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${it.c}"/>`;
     }
-    svg += `<text x="${(x+w/2).toFixed(1)}" y="${(it.v>=0 ? y-6 : y+h+12).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${it.dashed?'#1f6e5f':'#1a1917'}">${(it.v>=0?'+':'')+it.v.toFixed(3)}</text>`;
-    svg += `<text x="${(x+w/2).toFixed(1)}" y="${H-pad.b+18}" text-anchor="middle" font-size="10.5" fill="#34312c">${esc(it.label.slice(0,14))}</text>`;
+    svg += `<text x="${(x+w/2).toFixed(1)}" y="${(it.v>=0 ? y-7 : y+h+14).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" fill="${it.dashed ? '#C6613F' : '#141413'}">${(it.v>=0 ? '+' : '')+it.v.toFixed(3)}</text>`;
+    svg += `<text x="${(x+w/2).toFixed(1)}" y="${H-pad.b+22}" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="11.5" fill="#3D3D3A">${esc(it.label)}</text>`;
     svg += `</g>`;
   });
   svg += `</svg>`;
@@ -1117,36 +1782,35 @@ function renderValidation(){
     g.addEventListener('mouseleave', hideTip);
   });
 
-  // Guardrails table
   document.getElementById('guard-tbody').innerHTML = REPORT.guard_rows.map(g => {
     const pend = g.status === 'pending';
-    return `<tr class="${pend?'pending-row':''}">` +
-      `<td><b>${esc(g.label)}</b></td>` +
-      `<td>${pend?'<span class="tag tag-amber">待回填</span>':'<span class="tag tag-slate">实测</span>'}</td>` +
-      `<td style="text-align:right">${fmtPct(g.gpqa_acc)}</td>` +
-      `<td style="text-align:right">${fmtPct(g.plm_acc)}</td>` +
-      `<td style="text-align:right">${fmtPct(g.t1a_fold)}</td>` +
-      `<td style="text-align:right">${fmtNum(g.t1b_epi_f1,3)}</td>` +
-      `<td style="text-align:right">${fmtNum(g.t1b_defect_f1,3)}</td>` +
-      `<td style="text-align:right">${fmtNum(g.t1c_rouge,3)}</td>` +
-      `<td style="text-align:right">${fmtNum(g.pg_spearman,4,true)}</td>` +
-      `<td style="text-align:right">${fmtPct(g.inpaint_exact)}</td>` +
+    return `<tr class="${pend ? 'pending-row' : ''}">` +
+      `<td><b style="color:${pend ? 'var(--body)' : 'var(--ink)'};font-weight:500">${esc(g.label)}</b></td>` +
+      `<td>${pend ? '<span class="tag tag-stone">待回填</span>' : '<span class="tag tag-sage">实测</span>'}</td>` +
+      `<td class="num-col">${fmtPct(g.gpqa_acc)}</td>` +
+      `<td class="num-col">${fmtPct(g.plm_acc)}</td>` +
+      `<td class="num-col">${fmtPct(g.t1a_fold)}</td>` +
+      `<td class="num-col">${fmtNum(g.t1b_epi_f1, 3)}</td>` +
+      `<td class="num-col">${fmtNum(g.t1b_defect_f1, 3)}</td>` +
+      `<td class="num-col">${fmtNum(g.t1c_rouge, 3)}</td>` +
+      `<td class="num-col">${fmtNum(g.pg_spearman, 4, true)}</td>` +
+      `<td class="num-col">${fmtPct(g.inpaint_exact)}</td>` +
     `</tr>`;
   }).join('');
 }
 renderValidation();
 
-// ---------- Section 4: Offline 3Dmol.js Viewers ----------
+// ---------- Section 06: Offline 3Dmol.js Viewers (static by default, lazy labV) ----------
 function makeViewer(elId){
   const el = document.getElementById(elId);
   if (!el || typeof $3Dmol === 'undefined') return null;
-  try { return $3Dmol.createViewer(el, {backgroundColor:'#ffffff', antialias:true}); }
+  try { return $3Dmol.createViewer(el, {backgroundColor:'#FFFFFF', antialias:true}); }
   catch { return null; }
 }
 function findAtomCoord(pdbStr, chain, resi, atomName){
   for (const line of pdbStr.split('\n')){
     if (!line.startsWith('ATOM  ')) continue;
-    if (line[21].trim() === chain && parseInt(line.slice(22,26),10) === resi && line.slice(12,16).trim() === atomName){
+    if (line[21].trim() === chain && parseInt(line.slice(22,26), 10) === resi && line.slice(12,16).trim() === atomName){
       return {x:parseFloat(line.slice(30,38)), y:parseFloat(line.slice(38,46)), z:parseFloat(line.slice(46,54))};
     }
   }
@@ -1160,105 +1824,138 @@ function drawCase(v, cfg, mode, focus){
   const mWT = showWT ? v.addModel(cfg.wt_pdb, 'pdb') : null;
   const mMU = showMU ? v.addModel(cfg.mu_pdb, 'pdb') : null;
   const refA = mWT || mMU;
-  v.setStyle({model:refA, chain:'A'}, {cartoon:{color:'#8e9baa', thickness:focus?0.36:0.42, opacity:focus?0.68:1}});
-  if (cfg.hotspots_a.length) v.setStyle({model:refA, chain:'A', resi:cfg.hotspots_a}, {cartoon:{color:'#c48a28', thickness:focus?0.46:0.55}});
+  v.setStyle({model:refA, chain:'A'}, {cartoon:{color:'#8C897F', thickness:focus ? 0.36 : 0.42, opacity:focus ? 0.72 : 1}});
+  if (cfg.hotspots_a.length) v.setStyle({model:refA, chain:'A', resi:cfg.hotspots_a}, {cartoon:{color:'#C6613F', thickness:focus ? 0.48 : 0.56}});
   if (mWT && mMU) v.setStyle({model:mMU, chain:'A'}, {});
   if (mWT){
-    v.setStyle({model:mWT, chain:'B'}, {cartoon:{color:'#cbc3b5', opacity:mode==='wt'?0.96:0.48, thickness:0.38}});
+    v.setStyle({model:mWT, chain:'B'}, {cartoon:{color:'#D4CEC3', opacity:mode==='wt' ? 0.96 : 0.52, thickness:0.38}});
     if (focus){
-      v.addStyle({model:mWT, chain:'A', resi:cfg.focus_res_a_wt}, {stick:{color:'#5b6c7d', radius:0.20}});
-      v.addStyle({model:mWT, chain:'B', resi:cfg.focus_res_b}, {stick:{color:'#b84a2e', radius:0.27}});
+      v.addStyle({model:mWT, chain:'A', resi:cfg.focus_res_a_wt}, {stick:{color:'#5E6B68', radius:0.20}});
+      v.addStyle({model:mWT, chain:'B', resi:cfg.focus_res_b}, {stick:{color:'#C6613F', radius:0.27}});
       cfg.wt_bonds.forEach(([c1,r1,a1,c2,r2,a2,col]) => {
-        const p1 = findAtomCoord(cfg.wt_pdb,c1,r1,a1), p2 = findAtomCoord(cfg.wt_pdb,c2,r2,a2);
-        if (p1 && p2) v.addCylinder({start:p1,end:p2,radius:0.11,color:col,dashed:true,dashLength:0.28,gapLength:0.2});
+        const p1 = findAtomCoord(cfg.wt_pdb, c1, r1, a1), p2 = findAtomCoord(cfg.wt_pdb, c2, r2, a2);
+        if (p1 && p2) v.addCylinder({start:p1, end:p2, radius:0.11, color:col, dashed:true, dashLength:0.28, gapLength:0.2});
       });
     } else {
-      v.addStyle({model:mWT, chain:'B', resi:cfg.wt_spheres_b}, {sphere:{color:'#b84a2e', radius:1.75, opacity:0.86}});
+      v.addStyle({model:mWT, chain:'B', resi:cfg.wt_spheres_b}, {sphere:{color:'#C6613F', radius:1.72, opacity:0.86}});
     }
   }
   if (mMU){
-    v.setStyle({model:mMU, chain:'B'}, {cartoon:{color:'#1f6e5f', opacity:0.95, thickness:0.45}});
-    if (cfg.cdr_b.length) v.setStyle({model:mMU, chain:'B', resi:cfg.cdr_b}, {cartoon:{color:'#187559', thickness:0.53}});
+    v.setStyle({model:mMU, chain:'B'}, {cartoon:{color:'#2D6A4F', opacity:0.95, thickness:0.45}});
+    if (cfg.cdr_b.length) v.setStyle({model:mMU, chain:'B', resi:cfg.cdr_b}, {cartoon:{color:'#245940', thickness:0.53}});
     if (focus){
-      v.addStyle({model:mMU, chain:'A', resi:cfg.focus_res_a_mu}, {stick:{color:'#5b6c7d', radius:0.20}});
-      v.addStyle({model:mMU, chain:'B', resi:cfg.focus_res_b}, {stick:{color:'#1f6e5f', radius:0.28}});
+      v.addStyle({model:mMU, chain:'A', resi:cfg.focus_res_a_mu}, {stick:{color:'#5E6B68', radius:0.20}});
+      v.addStyle({model:mMU, chain:'B', resi:cfg.focus_res_b}, {stick:{color:'#2D6A4F', radius:0.28}});
       cfg.mu_bonds.forEach(([c1,r1,a1,c2,r2,a2,col]) => {
-        const p1 = findAtomCoord(cfg.mu_pdb,c1,r1,a1), p2 = findAtomCoord(cfg.mu_pdb,c2,r2,a2);
-        if (p1 && p2) v.addCylinder({start:p1,end:p2,radius:0.11,color:col,dashed:true,dashLength:0.28,gapLength:0.2});
+        const p1 = findAtomCoord(cfg.mu_pdb, c1, r1, a1), p2 = findAtomCoord(cfg.mu_pdb, c2, r2, a2);
+        if (p1 && p2) v.addCylinder({start:p1, end:p2, radius:0.11, color:col, dashed:true, dashLength:0.28, gapLength:0.2});
       });
     } else {
-      v.addStyle({model:mMU, chain:'B', resi:cfg.mu_spheres_b}, {sphere:{color:'#17805c', radius:1.78, opacity:0.96}});
+      v.addStyle({model:mMU, chain:'B', resi:cfg.mu_spheres_b}, {sphere:{color:'#2D6A4F', radius:1.75, opacity:0.95}});
     }
   }
   if (!focus){
-    v.addSurface($3Dmol.SurfaceType.VDW, {opacity:0.11, color:'#9fb0c0'}, {model:refA, chain:'A'});
-    v.zoomTo({}, 0.9); v.zoom(1.06);
+    v.addSurface($3Dmol.SurfaceType.VDW, {opacity:0.10, color:'#B5B1A6'}, {model:refA, chain:'A'});
+    v.zoomTo({}, 0.9);
+    v.zoom(1.06);
   } else {
     const tM = mMU || mWT;
     const tA = (mode === 'wt') ? cfg.focus_res_a_wt : cfg.focus_res_a_mu;
-    v.zoomTo({model:tM, or:[{chain:'B', resi:cfg.focus_res_b}, {chain:'A', resi:tA}]}, 500);
+    v.zoomTo({model:tM, or:[{chain:'B', resi:cfg.focus_res_b}, {chain:'A', resi:tA}]}, 450);
   }
-  v.resize(); v.render();
+  v.resize();
+  v.render();
 }
 
 const heroV = makeViewer('hero-mol');
-let heroMode = 'overlay', heroSpin = true;
+let heroMode = 'overlay', heroSpin = false;
 if (heroV){
   drawCase(heroV, REPORT.cases.c1, heroMode, false);
-  heroV.spin('y', 0.35);
 }
 document.querySelectorAll('[data-hero-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-hero-mode]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); heroMode = btn.dataset.heroMode;
+    btn.classList.add('active');
+    heroMode = btn.dataset.heroMode;
     drawCase(heroV, REPORT.cases.c1, heroMode, false);
   });
 });
 document.getElementById('hero-spin').addEventListener('click', e => {
-  heroSpin = !heroSpin; e.target.classList.toggle('active', heroSpin);
+  heroSpin = !heroSpin;
+  e.currentTarget.classList.toggle('active', heroSpin);
+  e.currentTarget.setAttribute('aria-pressed', String(heroSpin));
   if (heroV) heroV.spin(heroSpin ? 'y' : false, 0.35);
 });
 
-const labV = makeViewer('lab-mol');
+let labV = null, labMounted = false;
 let labCase = 'c1', labMode = 'overlay', labFocus = false, labSpin = false;
-function renderLab(){
+function renderLabPanel(){
   const c = REPORT.cases[labCase];
   document.getElementById('lab-title').innerHTML = `${esc(c.id)} <small>${esc(c.mut_label)} (${esc(c.delta)})</small>`;
-  drawCase(labV, c, labMode, labFocus);
   document.getElementById('lab-panel').innerHTML =
     `<div>` +
-      `<span class="tag tag-teal">${esc(c.ratio)}</span>` +
-      `<h3 style="font:600 20px/1.25 var(--serif);color:var(--ink);margin:8px 0">${esc(c.title)}</h3>` +
-      `<p style="font-size:13.2px;color:var(--body);margin:0 0 12px">${esc(c.summary)}</p>` +
-      `<div class="stat-grid">` +
-        c.stats.map(([k,v]) => `<div class="stat-pill"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('') +
+      `<span class="tag tag-sage">${esc(c.ratio)}</span>` +
+      `<h3>${esc(c.title)}</h3>` +
+      `<p style="font:400 15px/1.66 var(--body);margin:0 0 18px">${esc(c.summary)}</p>` +
+      `<div class="lab-stats">` +
+        c.stats.map(([k, v]) => `<div class="lab-stat"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('') +
       `</div>` +
     `</div>` +
-    `<div style="background:var(--tint);border-radius:8px;padding:10px 12px;font-size:12.4px;color:var(--ink)">` +
-      `<b>ESMFold2 盲折前后对比：</b> ipTM <code>${c.wt_iptm.toFixed(4)} → ${c.mut_iptm.toFixed(4)}</code> (${esc(c.delta)}) · pTM <code>${c.wt_ptm.toFixed(3)} → ${c.mut_ptm.toFixed(3)}</code>` +
+    `<div class="lab-compare">` +
+      `<b style="color:var(--ink);font-weight:500">ESMFold2 盲折前后对比：</b>` +
+      `ipTM <code>${c.wt_iptm.toFixed(4)} → ${c.mut_iptm.toFixed(4)}</code> (${esc(c.delta)}) · ` +
+      `pTM <code>${c.wt_ptm.toFixed(3)} → ${c.mut_ptm.toFixed(3)}</code>` +
     `</div>`;
 }
+function ensureLabViewer(){
+  if (!labMounted){
+    labMounted = true;
+    labV = makeViewer('lab-mol');
+  }
+  drawCase(labV, REPORT.cases[labCase], labMode, labFocus);
+}
+renderLabPanel();
+
+const labSection = document.getElementById('lab3d');
+if ('IntersectionObserver' in window && labSection){
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(en => en.isIntersecting)){
+      ensureLabViewer();
+      io.disconnect();
+    }
+  }, {rootMargin:'400px 0px'});
+  io.observe(labSection);
+} else {
+  ensureLabViewer();
+}
+
 document.querySelectorAll('[data-case]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-case]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); labCase = btn.dataset.case; labFocus = false;
-    renderLab();
+    btn.classList.add('active');
+    labCase = btn.dataset.case;
+    labFocus = false;
+    renderLabPanel();
+    ensureLabViewer();
   });
 });
 document.querySelectorAll('[data-lab-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-lab-mode]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); labMode = btn.dataset.labMode;
-    drawCase(labV, REPORT.cases[labCase], labMode, labFocus);
+    btn.classList.add('active');
+    labMode = btn.dataset.labMode;
+    ensureLabViewer();
   });
 });
-document.getElementById('lab-focus').addEventListener('click', () => { labFocus = true; drawCase(labV, REPORT.cases[labCase], labMode, true); });
-document.getElementById('lab-full').addEventListener('click', () => { labFocus = false; drawCase(labV, REPORT.cases[labCase], labMode, false); });
+document.getElementById('lab-focus').addEventListener('click', () => { labFocus = true; ensureLabViewer(); });
+document.getElementById('lab-full').addEventListener('click', () => { labFocus = false; ensureLabViewer(); });
 document.getElementById('lab-spin').addEventListener('click', e => {
-  labSpin = !labSpin; e.target.classList.toggle('active', labSpin);
+  labSpin = !labSpin;
+  e.currentTarget.classList.toggle('active', labSpin);
+  e.currentTarget.setAttribute('aria-pressed', String(labSpin));
+  ensureLabViewer();
   if (labV) labV.spin(labSpin ? 'y' : false, 0.35);
 });
-renderLab();
 </script>
 </body>
 </html>
